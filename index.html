@@ -21,615 +21,594 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- aplica o tema salvo antes da página carregar -->
+    <!-- aplica o tema salvo antes da página carregar e marca que o JS está ativo -->
     <script>
         (function () {
-            let theme = null;
+            var root = document.documentElement;
+            var theme = null;
             try { theme = localStorage.getItem("theme"); } catch (e) { }
             if (!theme) theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", theme);
+            root.setAttribute("data-theme", theme);
+            root.classList.add("js");
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("reduced-motion");
         })();
     </script>
 
-    <!-- Importando Google Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Importando AOS.js -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!-- Importando Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-
-    <!-- Importando Bootstrap Icons -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <!-- Importando CSS -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" aria-hidden="true">
+        <div class="preloader-top mono">
+            <span>Gabriel Almeida</span>
+            <span>Portfólio ©2026</span>
+        </div>
+        <div class="preloader-count"><span class="preloader-num">0</span><span class="preloader-pct">%</span></div>
+        <div class="preloader-bar"><span></span></div>
+    </div>
+
+    <!-- etiqueta que segue o mouse nas imagens dos projetos (só em desktop) -->
+    <div class="cursor-label" aria-hidden="true"><span></span></div>
+
     <!-- CABEÇALHO -->
+    <header class="header">
+        <a href="#inicio" class="logo" aria-label="Gabriel Almeida, voltar ao início">GA</a>
 
-    <header class="fixed-top p-2">
-        <nav class="navbar navbar-expand-lg position-relative px-3 py-3" aria-label="Menu principal">
-            <!-- botão mobile -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav"
-                aria-controls="menuNav" aria-expanded="false" aria-label="Abrir menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <nav class="nav" id="menuNav" aria-label="Menu principal">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="#inicio">Início</a></li>
+                <li><a class="nav-link" href="#projects">Projetos</a></li>
+                <li><a class="nav-link" href="#about">Sobre</a></li>
+                <li><a class="nav-link" href="#skills">Skills</a></li>
+                <li><a class="nav-link" href="#contact">Contato</a></li>
+            </ul>
+        </nav>
 
-            <!-- menu -->
-            <div class="collapse navbar-collapse py-1 py-lg-3" id="menuNav">
-                <ul class="navbar-nav gap-3">
-                    <li class="nav-item">
-                        <a class="nav-link fs-5 fw-semibold" href="#inicio">Início</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-5 fw-semibold" href="#projects">Projetos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-5 fw-semibold" href="#about">Sobre</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-5 fw-semibold" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-5 fw-semibold" href="#contact">Contato</a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- botão do tema -->
-            <button type="button" id="toggleTheme" class="header-toggle me-3 fs-2" aria-label="Ativar tema claro">
+        <div class="header-right">
+            <button type="button" id="toggleTheme" class="header-btn" aria-label="Ativar tema claro">
                 <i id="themeIcon" class="bi bi-sun"></i>
             </button>
-        </nav>
-    </header>
 
+            <button type="button" class="header-btn menu-toggle" aria-controls="menuNav" aria-expanded="false"
+                aria-label="Abrir menu">
+                <span class="menu-toggle-lines"></span>
+            </button>
+        </div>
+    </header>
     <!-- FIM CABEÇALHO -->
 
     <main>
 
         <!-- INÍCIO -->
+        <section class="hero" id="inicio">
+            <div class="hero-meta mono">
+                <span class="hero-meta-item" data-hero-fade>Desenvolvedor Júnior</span>
+                <span class="hero-meta-item" data-hero-fade>Osasco — SP</span>
+                <span class="hero-meta-item hero-status" data-hero-fade>Aberto a oportunidades</span>
+            </div>
 
-        <section class="main container my-5" id="inicio">
-            <div class="row d-flex align-items-center justify-content-center py-5">
-                <!-- informações -->
-                <div class="info-left col-12 col-md-7">
-                    <h1 class="left-h1 py-3 display-5 nome-pessoal fw-medium" data-aos="fade-down">Gabriel Almeida</h1>
-                    <p class="left-h1 display-2 mb-3 fw-light" data-aos="fade-down" data-aos-delay="150">Desenvolvedor <br> Júnior</p>
-                    <p class="text-introducao fs-4" data-aos="fade-down" data-aos-delay="200">
-                        Trabalho com desenvolvimento de sistemas web, tanto na parte das interfaces quanto nas APIs e integrações.
-                    </p>
+            <h1 class="hero-title" aria-label="Gabriel Almeida">
+                <span class="hero-line hero-line-1" data-split="chars" aria-hidden="true">Gabriel</span>
+                <span class="hero-line hero-line-2" data-split="chars" aria-hidden="true">Almeida</span>
+            </h1>
 
-                    <!-- redes sociais -->
-                    <div class="social py-4 d-flex gap-4 fs-3">
-                        <a href="https://wa.me/+5511989738214" target="_blank" rel="noopener" aria-label="WhatsApp"
-                            data-aos="fade-left">
-                            <i class="bi bi-whatsapp"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" target="_blank" rel="noopener"
-                            aria-label="LinkedIn" data-aos="fade-left" data-aos-delay="200">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener" aria-label="GitHub"
-                            data-aos="fade-left" data-aos-delay="250">
-                            <i class="bi bi-github"></i>
-                        </a>
+            <div class="hero-bottom">
+                <p class="hero-intro" data-hero-fade>
+                    Trabalho com desenvolvimento de sistemas web, tanto na parte das <em>interfaces</em> quanto nas
+                    <em>APIs</em> e integrações.
+                </p>
+
+                <div class="hero-actions" data-hero-fade>
+                    <div class="social">
+                        <a href="https://wa.me/+5511989738214" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" target="_blank"
+                            rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener"
+                            aria-label="GitHub"><i class="bi bi-github"></i></a>
                     </div>
 
-                    <div class="container-button py-1" data-aos="zoom-in" data-aos-delay="300">
-                        <a href="#projects"
-                            class="main-button rounded fs-3 py-3 px-5 fw-bold text-center d-block d-sm-inline-block">
-                            Ver projetos <i class="bi bi-arrow-down"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- imagem -->
-                <div class="col-12 col-md-5 mt-5">
-                    <img src="img/img-main/img-main.png" width="540" height="720"
-                        alt="Ilustração de um desenvolvedor segurando um notebook em frente a telas com código"
-                        class="img-fluid">
+                    <a href="#projects" class="btn-round">
+                        <span>Ver projetos</span><i class="bi bi-arrow-down"></i>
+                    </a>
                 </div>
             </div>
-        </section>
 
+            <div class="scroll-hint mono" aria-hidden="true">
+                <span>Role para baixo</span>
+                <span class="scroll-hint-line"></span>
+            </div>
+        </section>
         <!-- FIM INÍCIO -->
 
-        <!-- PROJETOS -->
-
-        <section class="projects container-fluid py-3" id="projects">
-            <div class="container py-5">
-                <h2 class="section-title text-center display-5 fw-bold pb-5">Meus Projetos</h2>
-
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-                    <!-- Projeto 1 -->
-                    <div class="col" data-aos="fade-up" data-aos-delay="100">
-                        <article class="card h-100">
-                            <img src="img/projects/project-hospital.PNG" width="800" height="450" loading="lazy"
-                                class="card-img-top" alt="Página inicial do projeto Hospital Flow">
-                            <div class="card-body d-flex flex-column">
-                                <div class="project-meta d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                                    <span class="project-badge">Projeto pessoal - Nov 2026</span>
-                                    <span class="project-status">Em Desenvolvimento</span>
-                                </div>
-                                <h3 class="card-title h5">Hospital Flow</h3>
-                                <p class="card-text">Sistema web full stack de gestão hospitalar, com controle de setores, leitos e dashboard, desenvolvido para praticar a integração entre Angular e uma API REST em Python.
-                                </p>
-
-                                <ul class="skill-list skill-list-sm pb-3">
-                                    <li class="skill-chip"><img src="img/skills/angular.png" alt="" width="18" height="18">Angular</li>
-                                    <li class="skill-chip"><img src="img/skills/ts.webp" alt="" width="18" height="18">TypeScript</li>
-                                    <li class="skill-chip"><img src="img/skills/primeng.png" alt="" width="18" height="18">PrimeNG</li>
-                                    <li class="skill-chip"><img src="img/skills/python.png" alt="" width="18" height="18">Python</li>
-                                    <li class="skill-chip"><img src="img/skills/fastapi.png" alt="" width="18" height="18">FastAPI</li>
-                                    <li class="skill-chip"><img src="img/skills/postgres.png" alt="" width="18" height="18">PostgreSQL</li>
-                                </ul>
-
-                                <div class="container-btn-projects d-flex gap-2 mt-auto">
-                                    <a href="https://github.com/GabrielAlmeidaSil/HospitalFlow"
-                                        class="btn btn-projects-c" target="_blank" rel="noopener">Código
-                                        <i class="bi bi-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <!-- Projeto 2 -->
-                    <div class="col" data-aos="fade-up" data-aos-delay="200">
-                        <article class="card h-100">
-                            <img src="img/projects/project-oficina.PNG" width="800" height="450" loading="lazy"
-                                class="card-img-top" alt="Página inicial do site da Oficina do Alemão">
-                            <div class="card-body d-flex flex-column">
-                                <span class="project-badge mb-2">Freelance - Jun 2026</span>
-                                <h3 class="card-title h5">Oficina do Alemão</h3>
-                                <p class="card-text">Site real para uma oficina mecânica de Piranguinho-MG, com foco em
-                                    divulgação dos serviços, geração de contatos via WhatsApp e presença online.
-                                </p>
-
-                                <ul class="skill-list skill-list-sm pb-3">
-                                    <li class="skill-chip"><img src="img/skills/html.webp" alt="" width="18" height="18">HTML</li>
-                                    <li class="skill-chip"><img src="img/skills/css.png" alt="" width="18" height="18">CSS</li>
-                                    <li class="skill-chip"><img src="img/skills/js.webp" alt="" width="18" height="18">JavaScript</li>
-                                    <li class="skill-chip"><img src="img/skills/bootstrap.png" alt="" width="18" height="18">Bootstrap</li>
-                                </ul>
-
-                                <div class="container-btn-projects d-flex gap-2 mt-auto">
-                                    <a href="https://gabrielalmeidasil.github.io/oficina-do-alemao/"
-                                        class="btn btn-projects-p" target="_blank" rel="noopener">Ver site
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                    </a>
-                                    <a href="https://github.com/GabrielAlmeidaSil/oficina-do-alemao"
-                                        class="btn btn-projects-c" target="_blank" rel="noopener">Código
-                                        <i class="bi bi-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <!-- Projeto 3 -->
-                    <div class="col" data-aos="fade-up" data-aos-delay="300">
-                        <article class="card h-100">
-                            <img src="img/projects/project-church.PNG" width="800" height="450" loading="lazy"
-                                class="card-img-top" alt="Página inicial do Projeto Church">
-                            <div class="card-body d-flex flex-column">
-                                <span class="project-badge mb-2">Projeto pessoal - Mai 2025</span>
-                                <h3 class="card-title h5">Projeto Church</h3>
-                                <p class="card-text">Site institucional para uma igreja, com agenda, eventos e
-                                    contato fictícios, feito para praticar a construção de um site completo e responsivo.
-                                </p>
-
-                                <ul class="skill-list skill-list-sm pb-3">
-                                    <li class="skill-chip"><img src="img/skills/html.webp" alt="" width="18" height="18">HTML</li>
-                                    <li class="skill-chip"><img src="img/skills/css.png" alt="" width="18" height="18">CSS</li>
-                                    <li class="skill-chip"><img src="img/skills/js.webp" alt="" width="18" height="18">JavaScript</li>
-                                    <li class="skill-chip"><img src="img/skills/bootstrap.png" alt="" width="18" height="18">Bootstrap</li>
-                                </ul>
-
-                                <div class="container-btn-projects d-flex gap-2 mt-auto">
-                                    <a href="https://gabrielalmeidasil.github.io/church-bootstrap/"
-                                        class="btn btn-projects-p" target="_blank" rel="noopener">Ver site
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                    </a>
-                                    <a href="https://github.com/GabrielAlmeidaSil/church-bootstrap"
-                                        class="btn btn-projects-c" target="_blank" rel="noopener">Código
-                                        <i class="bi bi-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+        <!-- FAIXA DE TECNOLOGIAS -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>Angular</span><i>✦</i><span>TypeScript</span><i>✦</i><span>PrimeNG</span><i>✦</i>
+                    <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>SQL Server</span><i>✦</i>
+                    <span>PostgreSQL</span><i>✦</i><span>Git</span><i>✦</i>
+                </div>
+                <div class="marquee-group">
+                    <span>Angular</span><i>✦</i><span>TypeScript</span><i>✦</i><span>PrimeNG</span><i>✦</i>
+                    <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>SQL Server</span><i>✦</i>
+                    <span>PostgreSQL</span><i>✦</i><span>Git</span><i>✦</i>
                 </div>
             </div>
-        </section>
+        </div>
 
+        <!-- PROJETOS -->
+        <section class="projects" id="projects">
+            <div class="projects-pin">
+                <div class="projects-track">
+
+                    <!-- intro -->
+                    <div class="projects-intro">
+                        <p class="section-label mono">Projetos</p>
+                        <h2 class="section-title" data-split="words">Trabalhos selecionados</h2>
+                        <p class="projects-intro-text">
+                            Projetos pessoais e freelance onde pratico o que uso no dia a dia.
+                        </p>
+                    </div>
+
+                    <!-- Projeto 1 -->
+                    <article class="project">
+                        <a href="https://github.com/GabrielAlmeidaSil/HospitalFlow" target="_blank" rel="noopener"
+                            class="project-media" data-cursor="Código" aria-label="Código do Hospital Flow no GitHub">
+                            <img src="img/projects/project-hospital.PNG" width="1061" height="482" loading="lazy"
+                                alt="Dashboard do projeto Hospital Flow">
+                        </a>
+                        <div class="project-info">
+                            <div class="project-head">
+                                <span class="project-num mono">01</span>
+                                <div class="project-tags mono">
+                                    <span>Projeto pessoal — Nov 2026</span>
+                                    <span class="project-status">Em desenvolvimento</span>
+                                </div>
+                            </div>
+                            <h3 class="project-title">Hospital Flow</h3>
+                            <p class="project-text">Sistema web full stack de gestão hospitalar, com controle de
+                                setores, leitos e dashboard, desenvolvido para praticar a integração entre Angular e
+                                uma API REST em Python.</p>
+                            <ul class="chips">
+                                <li><img src="img/skills/angular.png" alt="" width="16" height="16">Angular</li>
+                                <li><img src="img/skills/ts.webp" alt="" width="16" height="16">TypeScript</li>
+                                <li><img src="img/skills/primeng.png" alt="" width="16" height="16">PrimeNG</li>
+                                <li><img src="img/skills/python.png" alt="" width="16" height="16">Python</li>
+                                <li><img src="img/skills/fastapi.png" alt="" width="16" height="16">FastAPI</li>
+                                <li><img src="img/skills/postgres.png" alt="" width="16" height="16">PostgreSQL</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/GabrielAlmeidaSil/HospitalFlow" class="link-line"
+                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 2 -->
+                    <article class="project">
+                        <a href="https://gabrielalmeidasil.github.io/oficina-do-alemao/" target="_blank"
+                            rel="noopener" class="project-media" data-cursor="Ver site"
+                            aria-label="Ver o site da Oficina do Alemão">
+                            <img src="img/projects/project-oficina.PNG" width="1462" height="841" loading="lazy"
+                                alt="Página inicial do site da Oficina do Alemão">
+                        </a>
+                        <div class="project-info">
+                            <div class="project-head">
+                                <span class="project-num mono">02</span>
+                                <div class="project-tags mono">
+                                    <span>Freelance — Jun 2026</span>
+                                </div>
+                            </div>
+                            <h3 class="project-title">Oficina do Alemão</h3>
+                            <p class="project-text">Site real para uma oficina mecânica de Piranguinho-MG, com foco
+                                em divulgação dos serviços, geração de contatos via WhatsApp e presença online.</p>
+                            <ul class="chips">
+                                <li><img src="img/skills/html.webp" alt="" width="16" height="16">HTML</li>
+                                <li><img src="img/skills/css.png" alt="" width="16" height="16">CSS</li>
+                                <li><img src="img/skills/js.webp" alt="" width="16" height="16">JavaScript</li>
+                                <li><img src="img/skills/bootstrap.png" alt="" width="16" height="16">Bootstrap</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://gabrielalmeidasil.github.io/oficina-do-alemao/" class="link-line"
+                                    target="_blank" rel="noopener">Ver site <i class="bi bi-arrow-up-right"></i></a>
+                                <a href="https://github.com/GabrielAlmeidaSil/oficina-do-alemao" class="link-line"
+                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 3 -->
+                    <article class="project">
+                        <a href="https://gabrielalmeidasil.github.io/church-bootstrap/" target="_blank"
+                            rel="noopener" class="project-media" data-cursor="Ver site"
+                            aria-label="Ver o site do Projeto Church">
+                            <img src="img/projects/project-church.PNG" width="1765" height="941" loading="lazy"
+                                alt="Página inicial do Projeto Church">
+                        </a>
+                        <div class="project-info">
+                            <div class="project-head">
+                                <span class="project-num mono">03</span>
+                                <div class="project-tags mono">
+                                    <span>Projeto pessoal — Mai 2025</span>
+                                </div>
+                            </div>
+                            <h3 class="project-title">Projeto Church</h3>
+                            <p class="project-text">Site institucional para uma igreja, com agenda, eventos e
+                                contato fictícios, feito para praticar a construção de um site completo e
+                                responsivo.</p>
+                            <ul class="chips">
+                                <li><img src="img/skills/html.webp" alt="" width="16" height="16">HTML</li>
+                                <li><img src="img/skills/css.png" alt="" width="16" height="16">CSS</li>
+                                <li><img src="img/skills/js.webp" alt="" width="16" height="16">JavaScript</li>
+                                <li><img src="img/skills/bootstrap.png" alt="" width="16" height="16">Bootstrap</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://gabrielalmeidasil.github.io/church-bootstrap/" class="link-line"
+                                    target="_blank" rel="noopener">Ver site <i class="bi bi-arrow-up-right"></i></a>
+                                <a href="https://github.com/GabrielAlmeidaSil/church-bootstrap" class="link-line"
+                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="projects-progress" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
         <!-- FIM PROJETOS -->
 
         <!-- SOBRE -->
+        <section class="about" id="about">
+            <div class="wrap">
+                <p class="section-label mono">Sobre mim</p>
 
-        <section class="about container-fluid py-5" id="about">
-            <div class="container">
-                <div class="row align-items-center gap-1">
-                    <!-- lado esquerdo -->
-                    <div class="col-12 col-lg-4">
-                        <img src="img/myself/img-about.png" width="500" height="682" loading="lazy"
-                            alt="Foto de Gabriel Almeida sorrindo" class="img-fluid" data-aos="fade-right">
-                    </div>
+                <p class="about-statement" data-split="words-scrub">
+                    Sou desenvolvedor júnior na Lemar Transportes, criando telas e funcionalidades com Angular,
+                    TypeScript e PrimeNG, integradas a APIs em C# e a bancos SQL Server.
+                </p>
 
-                    <!-- lado direito -->
-                    <div class="col-12 col-lg-7 mt-3">
-                        <h2 class="section-title title-about fw-bold mt-4 display-5" data-aos="fade-down">Sobre mim</h2>
-                        <div class="about-p fs-5 my-3" data-aos="fade-down" data-aos-delay="150">
-                            <p>
-                                Sou desenvolvedor júnior na Lemar Transportes, onde trabalho nos projetos internos da
-                                empresa criando telas e funcionalidades com Angular, TypeScript e PrimeNG, integradas
-                                a APIs em C# e a bancos SQL Server.
-                            </p>
-                            <p>
-                                Sou formado em Análise e Desenvolvimento de Sistemas pela UNIP, com bolsa integral do
-                                ProUni. Antes de entrar na área de desenvolvimento, fui aprendiz de faturamento e tive
-                                contato com a rotina de um ERP e com os processos do dia a dia de uma empresa.
-                            </p>
+                <div class="about-grid">
+                    <figure class="about-photo">
+                        <div class="about-photo-inner">
+                            <img src="img/myself/img-about.png" width="1074" height="1464" loading="lazy"
+                                alt="Foto de Gabriel Almeida sorrindo">
                         </div>
+                        <figcaption class="mono">Gabriel Almeida da Silva — 2026</figcaption>
+                    </figure>
 
-                        <div class="my-info d-flex flex-column gap-4 rounded" data-aos="fade-down" data-aos-delay="200">
-                            <div class="mt-2 ms-2">
-                                <i class="bi bi-person"></i>
-                                <strong>Nome:</strong> Gabriel Almeida da Silva
+                    <div class="about-content">
+                        <p class="about-text" data-reveal>
+                            Sou formado em Análise e Desenvolvimento de Sistemas pela UNIP, com bolsa integral do
+                            ProUni. Antes de entrar na área de desenvolvimento, fui aprendiz administrativo e tive
+                            contato com a rotina de um ERP e com os processos do dia a dia de uma empresa.
+                        </p>
+
+                        <dl class="info-list">
+                            <div class="info-row" data-reveal>
+                                <dt class="mono">Nome</dt>
+                                <dd>Gabriel Almeida da Silva</dd>
                             </div>
-
-                            <div class="ms-2">
-                                <i class="bi bi-geo-alt"></i>
-                                <strong>Cidade / Estado:</strong> Osasco, SP
+                            <div class="info-row" data-reveal>
+                                <dt class="mono">Cidade</dt>
+                                <dd>Osasco, SP</dd>
                             </div>
-
-                            <div class="ms-2">
-                                <i class="bi bi-envelope"></i>
-                                <strong>Email:</strong>
-                                <a href="mailto:gabriel.almesilva@gmail.com" class="email-about">
-                                    gabriel.almesilva@gmail.com
-                                </a>
+                            <div class="info-row" data-reveal>
+                                <dt class="mono">Email</dt>
+                                <dd><a href="mailto:gabriel.almesilva@gmail.com"
+                                        class="link-line">gabriel.almesilva@gmail.com</a></dd>
                             </div>
-
-                            <div class="mb-2 ms-2">
-                                <i class="bi bi-translate"></i>
-                                <strong>Inglês:</strong> Intermediário
+                            <div class="info-row" data-reveal>
+                                <dt class="mono">Inglês</dt>
+                                <dd>Intermediário</dd>
                             </div>
-                        </div>
+                        </dl>
 
-                        <div class="container-button pt-5 pb-5" data-aos="zoom-in" data-aos-delay="200">
-                            <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/"
-                                class="about-button rounded fs-4 py-3 px-4 fw-bold text-center d-block d-sm-inline-block"
-                                target="_blank" rel="noopener">Conecte-se comigo
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        </div>
+                        <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" class="btn-pill"
+                            target="_blank" rel="noopener" data-reveal>
+                            Conecte-se comigo <i class="bi bi-arrow-up-right"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Experiência + Formação -->
-                <div class="row pt-4 g-5">
+                <!-- Experiência -->
+                <div class="block">
+                    <h3 class="block-title" data-split="words">Experiência</h3>
 
-                    <!-- Experiência -->
-                    <div class="col-12 col-lg-7">
-                        <h3 class="h1-about fw-semibold fs-2">Experiência profissional</h3>
+                    <ol class="timeline">
+                        <li class="timeline-item" data-reveal>
+                            <div class="timeline-side">
+                                <span class="timeline-date mono">Set 2025 — atual</span>
+                            </div>
+                            <div class="timeline-main">
+                                <h4 class="timeline-company">Lemar Transportes</h4>
 
-                        <ol class="timeline">
-                            <li class="timeline-item">
-                                <h4 class="timeline-role">Lemar Transportes</h4>
-                                <p class="timeline-date"><i class="bi bi-calendar me-2"></i>Set 2025 - atual</p>
-
-                                <ol class="timeline-positions">
-                                    <li class="timeline-position">
-                                        <div class="timeline-position-heading">
-                                            <h5 class="timeline-role">Desenvolvedor Júnior</h5>
-                                            <span class="promotion-badge"><i class="bi bi-arrow-up"
+                                <ol class="positions">
+                                    <li class="position">
+                                        <div class="position-head">
+                                            <h5>Desenvolvedor Júnior</h5>
+                                            <span class="badge mono"><i class="bi bi-arrow-up"
                                                     aria-hidden="true"></i>Promoção</span>
                                         </div>
-                                        <p class="timeline-date"><i class="bi bi-calendar me-2"></i>Jun 2026 - atual</p>
-                                        <ul class="timeline-tasks">
-                                            <li>Desenvolvimento de novas telas e funcionalidades para o portal web interno da
-                                                empresa, usado no dia a dia das operações.</li>
-                                            <li>Front-end em Angular, TypeScript e PrimeNG, integrado a APIs em C# (.NET).</li>
-                                            <li>Consultas em SQL Server para apoiar o desenvolvimento das funcionalidades.</li>
+                                        <p class="position-date mono">Jun 2026 — atual</p>
+                                        <ul class="tasks">
+                                            <li>Desenvolvimento de novas telas e funcionalidades para o portal web
+                                                interno da empresa, usado no dia a dia das operações.</li>
+                                            <li>Front-end em Angular, TypeScript e PrimeNG, integrado a APIs em C#
+                                                (.NET).</li>
+                                            <li>Consultas em SQL Server para apoiar o desenvolvimento das
+                                                funcionalidades.</li>
                                         </ul>
                                     </li>
-                                    <li class="timeline-position">
-                                        <h5 class="timeline-role">Jovem Aprendiz - Desenvolvimento de Software</h5>
-                                        <p class="timeline-date"><i class="bi bi-calendar me-2"></i>Set 2025 - Jun 2026</p>
+                                    <li class="position">
+                                        <h5>Jovem Aprendiz — Desenvolvimento de Software</h5>
+                                        <p class="position-date mono">Set 2025 — Jun 2026</p>
                                     </li>
                                 </ol>
-                            </li>
+                            </div>
+                        </li>
 
-                            <li class="timeline-item">
-                                <h4 class="timeline-role">Polenghi</h4>
-                                <p class="timeline-date"><i class="bi bi-calendar me-2"></i>Mar 2025 - Ago 2025</p>
-                                <h5 class="timeline-role">Jovem Aprendiz Administrativo</h5>
-                                <ul class="timeline-tasks">
-                                    <li>Lançamento de notas fiscais de devolução e de pallets no ERP TOTVS.</li>
-                                    <li>Controle de informações em planilhas e comunicação por e-mail.</li>
-                                </ul>
-                            </li>
-                        </ol>
-                    </div>
+                        <li class="timeline-item" data-reveal>
+                            <div class="timeline-side">
+                                <span class="timeline-date mono">Mar 2025 — Ago 2025</span>
+                            </div>
+                            <div class="timeline-main">
+                                <h4 class="timeline-company">Polenghi</h4>
+                                <ol class="positions">
+                                    <li class="position">
+                                        <h5>Jovem Aprendiz Administrativo</h5>
+                                        <ul class="tasks">
+                                            <li>Lançamento de notas fiscais de devolução e de pallets no ERP TOTVS.
+                                            </li>
+                                            <li>Controle de informações em planilhas e comunicação por e-mail.</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
 
-                    <!-- Formação -->
-                    <div class="col-12 col-lg-5">
-                        <h3 class="h1-about fw-semibold fs-2">Formação</h3>
+                <!-- Formação -->
+                <div class="block">
+                    <h3 class="block-title" data-split="words">Formação</h3>
 
-                        <div class="formation-card">
-                            <h4 class="timeline-role">Análise e Desenvolvimento de Sistemas</h4>
-                            <p><i class="bi bi-bank pe-2"></i>UNIP</p>
-                            <p><i class="bi bi-calendar pe-2"></i>Fev 2024 - Dez 2025</p>
-                            <p><i class="bi bi-trophy pe-2"></i>Bolsa integral (ProUni)</p>
-                        </div>
+                    <div class="formation-grid">
+                        <article class="formation-card" data-reveal>
+                            <span class="mono formation-date">Fev 2024 — Dez 2025</span>
+                            <h4>Análise e Desenvolvimento de Sistemas</h4>
+                            <p><i class="bi bi-bank"></i>UNIP</p>
+                            <p><i class="bi bi-trophy"></i>Bolsa integral (ProUni)</p>
+                        </article>
 
-                        <div class="formation-card">
-                            <h4 class="timeline-role">Inglês</h4>
-                            <p><i class="bi bi-bank pe-2"></i>Santa Rosa</p>
-                            <p><i class="bi bi-calendar pe-2"></i>Fev 2022 - Mar 2025</p>
-                            <p><i class="bi bi-globe-americas pe-2"></i>Nível intermediário</p>
-                        </div>
+                        <article class="formation-card" data-reveal>
+                            <span class="mono formation-date">Fev 2022 — Mar 2025</span>
+                            <h4>Inglês</h4>
+                            <p><i class="bi bi-bank"></i>Santa Rosa</p>
+                            <p><i class="bi bi-globe-americas"></i>Nível intermediário</p>
+                        </article>
                     </div>
                 </div>
 
                 <!-- Cursos -->
-                <div class="row pt-4 pb-4">
-                    <div class="col-12">
-                        <h3 class="h1-about fw-semibold fs-2">Cursos</h3>
+                <div class="block">
+                    <h3 class="block-title" data-split="words">Cursos</h3>
 
-                        <div class="accordion accordion-flush mt-3" id="accordionCourses">
-
-                            <div class="accordion-item">
-                                <h4 class="accordion-header">
-                                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#course-database" aria-expanded="false"
-                                        aria-controls="course-database">
-                                        <i class="bi bi-database me-2"></i>Banco de Dados para Data Science | SENAI
-                                    </button>
-                                </h4>
-                                <div id="course-database" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionCourses">
-                                    <div class="accordion-body">
-                                        <p class="subtitle-accordion">SENAI | Fev 2026 - Mar 2026 | 40h</p>
-                                        <p>Modelagem e criação de bancos de dados relacionais no SQL Server, consultas
-                                            SQL, rotinas de backup e recuperação, práticas de segurança e criação de
-                                            visualizações de dados.</p>
-                                    </div>
-                                </div>
+                    <div class="courses">
+                        <details class="course" data-reveal>
+                            <summary>
+                                <span class="course-num mono">01</span>
+                                <span class="course-name">Banco de Dados para Data Science</span>
+                                <span class="course-org mono">SENAI</span>
+                                <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
+                            </summary>
+                            <div class="course-body">
+                                <p class="mono course-meta">SENAI | Fev 2026 — Mar 2026 | 40h</p>
+                                <p>Modelagem e criação de bancos de dados relacionais no SQL Server, consultas SQL,
+                                    rotinas de backup e recuperação, práticas de segurança e criação de visualizações
+                                    de dados.</p>
                             </div>
+                        </details>
 
-                            <div class="accordion-item">
-                                <h4 class="accordion-header">
-                                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#course-ui" aria-expanded="false" aria-controls="course-ui">
-                                        <i class="bi bi-palette me-2"></i>Designer de Interface Web | SENAI
-                                    </button>
-                                </h4>
-                                <div id="course-ui" class="accordion-collapse collapse" data-bs-parent="#accordionCourses">
-                                    <div class="accordion-body">
-                                        <p class="subtitle-accordion">SENAI | Fev 2025 - Mar 2025 | 60h</p>
-                                        <p>Criação de interfaces com foco em usabilidade e experiência do usuário:
-                                            design visual, organização de layout e boas práticas de UI.</p>
-                                    </div>
-                                </div>
+                        <details class="course" data-reveal>
+                            <summary>
+                                <span class="course-num mono">02</span>
+                                <span class="course-name">Designer de Interface Web</span>
+                                <span class="course-org mono">SENAI</span>
+                                <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
+                            </summary>
+                            <div class="course-body">
+                                <p class="mono course-meta">SENAI | Fev 2025 — Mar 2025 | 60h</p>
+                                <p>Criação de interfaces com foco em usabilidade e experiência do usuário: design
+                                    visual, organização de layout e boas práticas de UI.</p>
                             </div>
+                        </details>
 
-                            <div class="accordion-item">
-                                <h4 class="accordion-header">
-                                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#course-web" aria-expanded="false" aria-controls="course-web">
-                                        <i class="bi bi-code-slash me-2"></i>Desenvolvimento Web | Instituto Muda Brasil
-                                    </button>
-                                </h4>
-                                <div id="course-web" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionCourses">
-                                    <div class="accordion-body">
-                                        <p class="subtitle-accordion">Instituto Muda Brasil | Jun 2022 - Dez 2022</p>
-                                        <p>Programa Bolsa Tech: HTML, CSS, JavaScript e Bootstrap, criação de páginas
-                                            responsivas e versionamento de código com Git.</p>
-                                    </div>
-                                </div>
+                        <details class="course" data-reveal>
+                            <summary>
+                                <span class="course-num mono">03</span>
+                                <span class="course-name">Desenvolvimento Web</span>
+                                <span class="course-org mono">Instituto Muda Brasil</span>
+                                <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
+                            </summary>
+                            <div class="course-body">
+                                <p class="mono course-meta">Instituto Muda Brasil | Jun 2022 — Dez 2022</p>
+                                <p>Programa Bolsa Tech: HTML, CSS, JavaScript e Bootstrap, criação de páginas
+                                    responsivas e versionamento de código com Git.</p>
                             </div>
-                        </div>
+                        </details>
                     </div>
                 </div>
             </div>
         </section>
-
         <!-- FIM SOBRE -->
 
-
         <!-- SKILLS -->
+        <section class="skills" id="skills">
+            <div class="wrap">
+                <p class="section-label mono">Skills</p>
+                <h2 class="section-title" data-split="words">Ferramentas do dia a dia</h2>
 
-        <section class="skills container-fluid py-5" id="skills">
-            <div class="container">
-                <h2 class="section-title text-center display-5 fw-bold">Skills</h2>
-                <p class="skills-subtitle text-center fs-5 mt-3">Tecnologias que uso hoje e o que estou estudando.</p>
-
-                <div class="row g-4 mt-3">
-
-                    <!-- grupo frontend -->
-                    <div class="col-12 col-lg-6" data-aos="fade-up">
-                        <div class="skill-group h-100 p-4">
-                            <div class="skill-group-header d-flex align-items-center gap-2">
-                                <i class="bi bi-window"></i>
-                                <h3 class="fs-4 fw-semibold m-0">Frontend</h3>
-                            </div>
-
-                            <ul class="skill-list">
-                                <li class="skill-chip"><img src="img/skills/angular.png" alt="" width="22" height="22">Angular</li>
-                                <li class="skill-chip"><img src="img/skills/ts.webp" alt="" width="22" height="22">TypeScript</li>
-                                <li class="skill-chip"><img src="img/skills/js.webp" alt="" width="22" height="22">JavaScript</li>
-                                <li class="skill-chip"><img src="img/skills/html.webp" alt="" width="22" height="22">HTML</li>
-                                <li class="skill-chip"><img src="img/skills/css.png" alt="" width="22" height="22">CSS</li>
-                                <li class="skill-chip"><img src="img/skills/primeng.png" alt="" width="22" height="22">PrimeNG</li>
-                                <li class="skill-chip"><img src="img/skills/bootstrap.png" alt="" width="22" height="22">Bootstrap</li>
-                                <li class="skill-chip"><img src="img/skills/tailwind.png" alt="" width="22" height="22">Tailwind</li>
-                            </ul>
+                <div class="stack">
+                    <article class="stack-card">
+                        <div class="stack-card-head">
+                            <span class="stack-num mono">01 / 04</span>
                         </div>
-                    </div>
+                        <h3 class="stack-title"><i class="bi bi-window"></i>Frontend</h3>
+                        <ul class="chips chips-lg">
+                            <li><img src="img/skills/angular.png" alt="" width="22" height="22">Angular</li>
+                            <li><img src="img/skills/ts.webp" alt="" width="22" height="22">TypeScript</li>
+                            <li><img src="img/skills/js.webp" alt="" width="22" height="22">JavaScript</li>
+                            <li><img src="img/skills/html.webp" alt="" width="22" height="22">HTML</li>
+                            <li><img src="img/skills/css.png" alt="" width="22" height="22">CSS</li>
+                            <li><img src="img/skills/primeng.png" alt="" width="22" height="22">PrimeNG</li>
+                            <li><img src="img/skills/bootstrap.png" alt="" width="22" height="22">Bootstrap</li>
+                            <li><img src="img/skills/tailwind.png" alt="" width="22" height="22">Tailwind</li>
+                        </ul>
+                    </article>
 
-                    <!-- grupo backend -->
-                    <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-delay="300">
-                        <div class="skill-group skill-group-learning h-100 p-4">
-                            <div class="skill-group-header d-flex align-items-center gap-2">
-                                <i class="bi bi-braces"></i>
-                                <h3 class="fs-4 fw-semibold m-0">Backend</h3>
-                            </div>
-
-                            <ul class="skill-list">
-                                <li class="skill-chip"><img src="img/skills/python.png" alt="" width="22" height="22">Python</li>
-                                <li class="skill-chip"><img src="img/skills/fastapi.png" alt="" width="22" height="22">FastAPI</li>
-                            </ul>
+                    <article class="stack-card stack-card-learning">
+                        <div class="stack-card-head">
+                            <span class="stack-num mono">02 / 04</span>
                         </div>
-                    </div>
+                        <h3 class="stack-title"><i class="bi bi-braces"></i>Backend</h3>
+                        <ul class="chips chips-lg">
+                            <li><img src="img/skills/python.png" alt="" width="22" height="22">Python</li>
+                            <li><img src="img/skills/fastapi.png" alt="" width="22" height="22">FastAPI</li>
+                        </ul>
+                    </article>
 
-                    <!-- grupo banco de dados -->
-                    <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-delay="400">
-                        <div class="skill-group h-100 p-4">
-                            <div class="skill-group-header d-flex align-items-center gap-2">
-                                <i class="bi bi-database"></i>
-                                <h3 class="fs-4 fw-semibold m-0">Banco de dados</h3>
-                            </div>
-
-                            <ul class="skill-list">
-                                <li class="skill-chip"><img src="img/skills/sql.webp" alt="" width="22" height="22">SQL Server</li>
-                                <li class="skill-chip"><img src="img/skills/postgres.png" alt="" width="22" height="22">PostgreSQL</li>
-                            </ul>
+                    <article class="stack-card">
+                        <div class="stack-card-head">
+                            <span class="stack-num mono">03 / 04</span>
                         </div>
-                    </div>
+                        <h3 class="stack-title"><i class="bi bi-database"></i>Banco de dados</h3>
+                        <ul class="chips chips-lg">
+                            <li><img src="img/skills/sql.webp" alt="" width="22" height="22">SQL Server</li>
+                            <li><img src="img/skills/postgres.png" alt="" width="22" height="22">PostgreSQL</li>
+                        </ul>
+                    </article>
 
-                    <!-- grupo ferramentas -->
-                    <div class="col-12 col-lg-6" data-aos="fade-up" data-aos-delay="500">
-                        <div class="skill-group h-100 p-4">
-                            <div class="skill-group-header d-flex align-items-center gap-2">
-                                <i class="bi bi-tools"></i>
-                                <h3 class="fs-4 fw-semibold m-0">Ferramentas</h3>
-                            </div>
-
-                            <ul class="skill-list">
-                                <li class="skill-chip"><img src="img/skills/git.png" alt="" width="22" height="22">Git</li>
-                                <li class="skill-chip"><i class="bi bi-github"></i>GitHub</li>
-                            </ul>
+                    <article class="stack-card">
+                        <div class="stack-card-head">
+                            <span class="stack-num mono">04 / 04</span>
                         </div>
-                    </div>
+                        <h3 class="stack-title"><i class="bi bi-tools"></i>Ferramentas</h3>
+                        <ul class="chips chips-lg">
+                            <li><img src="img/skills/git.png" alt="" width="22" height="22">Git</li>
+                            <li><i class="bi bi-github"></i>GitHub</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
-
         <!-- FIM SKILLS -->
 
-
-
-
         <!-- CONTATO -->
-
         <section class="contact" id="contact">
-            <div class="container-fluid py-5">
-                <h2 class="section-title text-center display-5 fw-bold">Contato</h2>
-                <div class="line d-block mx-auto"></div>
+            <div class="wrap">
+                <p class="section-label mono">Contato</p>
 
-                <div class="container-contact">
-                    <p class="text-center fs-5 pt-4">Alguma oportunidade, projeto ou ideia? Vamos conversar!</p>
+                <h2 class="contact-title">
+                    <span class="contact-line" data-fill>Vamos</span>
+                    <span class="contact-line" data-fill>conversar?</span>
+                </h2>
 
-                    <!-- redes sociais -->
-                    <div class="social-contact d-flex justify-content-center gap-3 mb-3">
-                        <a href="https://wa.me/+5511989738214" target="_blank" rel="noopener" aria-label="WhatsApp">
-                            <i class="bi bi-whatsapp"></i>
+                <div class="contact-grid">
+                    <div class="contact-side">
+                        <p class="contact-text" data-reveal>Alguma oportunidade, projeto ou ideia? Me chama — respondo
+                            rápido.</p>
+
+                        <a href="mailto:gabriel.almesilva@gmail.com" class="contact-email" data-reveal>
+                            gabriel.almesilva@gmail.com <i class="bi bi-arrow-up-right"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" target="_blank" rel="noopener"
-                            aria-label="LinkedIn">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener" aria-label="GitHub">
-                            <i class="bi bi-github"></i>
-                        </a>
+
+                        <ul class="contact-links" data-reveal>
+                            <li><a href="https://wa.me/+5511989738214" target="_blank" rel="noopener"
+                                    class="link-row"><span>WhatsApp</span><i class="bi bi-whatsapp"></i></a></li>
+                            <li><a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" target="_blank"
+                                    rel="noopener" class="link-row"><span>LinkedIn</span><i
+                                        class="bi bi-linkedin"></i></a></li>
+                            <li><a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener"
+                                    class="link-row"><span>GitHub</span><i class="bi bi-github"></i></a></li>
+                        </ul>
                     </div>
-
-                    <!-- meu email -->
-                    <div class="my-email text-center py-3">
-                        <a href="mailto:gabriel.almesilva@gmail.com" class="btn-email py-2 px-4">
-                            <i class="bi bi-envelope"></i>
-                            gabriel.almesilva@gmail.com
-                        </a>
-                    </div>
-
 
                     <!-- formulário -->
-                    <form action="https://formspree.io/f/xwpbzyno" method="post" id="contactForm"
-                        class="form d-block mx-auto p-4 mt-4">
-                        <div class="mb-3">
-                            <label for="nome" class="form-label fw-semibold"><i class="bi bi-person me-2"
-                                    aria-hidden="true"></i>Nome</label>
-                            <input type="text" class="form-control" name="Nome" id="nome" placeholder="Digite seu nome"
+                    <form action="https://formspree.io/f/xwpbzyno" method="post" id="contactForm" class="form"
+                        data-reveal>
+                        <div class="field">
+                            <label for="nome" class="mono">Nome</label>
+                            <input type="text" name="Nome" id="nome" placeholder="Digite seu nome"
                                 autocomplete="name" required>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label fw-semibold"><i class="bi bi-envelope me-2"
-                                    aria-hidden="true"></i>E-mail</label>
-                            <input type="email" class="form-control" name="Email" id="email" placeholder="seu@email.com"
+                        <div class="field">
+                            <label for="email" class="mono">E-mail</label>
+                            <input type="email" name="Email" id="email" placeholder="seu@email.com"
                                 autocomplete="email" required>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="mensagem" class="form-label fw-semibold"><i class="bi bi-chat-square-text me-2"
-                                    aria-hidden="true"></i>Mensagem</label>
-                            <textarea class="text-area form-control" name="Mensagem" id="mensagem" rows="3"
-                                placeholder="Digite sua mensagem" required></textarea>
+                        <div class="field">
+                            <label for="mensagem" class="mono">Mensagem</label>
+                            <textarea name="Mensagem" id="mensagem" rows="4" placeholder="Digite sua mensagem"
+                                required></textarea>
                         </div>
 
                         <!-- anti-spam do Formspree -->
-                        <input type="text" name="_gotcha" class="d-none" tabindex="-1" autocomplete="off">
+                        <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off"
+                            aria-hidden="true">
 
-                        <div class="d-flex align-items-center justify-content-end gap-3 mt-4">
-                            <p id="formStatus" class="form-status m-0 me-auto" role="status" aria-live="polite"></p>
-
-                            <button type="submit" class="btn btn-s fw-semibold fs-5 d-flex align-items-center gap-2">
-                                Enviar <i class="bi bi-send"></i>
+                        <div class="form-footer">
+                            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                            <button type="submit" class="btn-round btn-submit">
+                                <span>Enviar</span><i class="bi bi-send"></i>
                             </button>
                         </div>
                     </form>
-
                 </div>
             </div>
         </section>
-
         <!-- FIM CONTATO -->
 
     </main>
 
     <!-- RODAPÉ -->
-
-    <footer class="footer text-center p-1">
-        <p class="pt-2">© 2026 Gabriel Almeida |
-            <i class="bi bi-github"></i><a href="https://github.com/GabrielAlmeidaSil" class="my-name ms-1"
-                target="_blank" rel="noopener">GitHub</a> |
-            <a href="#inicio" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></a>
-        </p>
+    <footer class="footer">
+        <div class="footer-top mono">
+            <span>© 2026 Gabriel Almeida</span>
+            <a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener" class="link-line">GitHub</a>
+            <a href="#inicio" class="link-line" aria-label="Voltar ao topo">Voltar ao topo <i
+                    class="bi bi-arrow-up"></i></a>
+        </div>
+        <p class="footer-name" aria-hidden="true">Gabriel Almeida</p>
     </footer>
-
     <!-- FIM RODAPÉ -->
 
+    <!-- GSAP + ScrollTrigger + Lenis (scroll suave) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+        integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"
+        integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"
+        integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu"
+        crossorigin="anonymous"></script>
 
-    <!-- Importando AOS.js -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-    <!-- Importando JS do Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
-        </script>
-
-    <!-- Importando meu JS -->
+    <!-- Meu JS -->
     <script src="js/script.js"></script>
 </body>
 
