@@ -60,6 +60,8 @@
 html {
     scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 html.reduced-motion,
@@ -372,9 +374,19 @@ html.has-cursor .cursor-label {
     transition: background-color .3s, color .3s, border-color .3s;
 }
 
-.header-btn:hover {
+/* hover só em quem tem mouse: no celular o toque deixava o botão "preso" em branco */
+@media (hover: hover) and (pointer: fine) {
+    .header-btn:hover {
+        background: var(--fg);
+        color: var(--bg);
+    }
+}
+
+/* botão do menu fica claro só enquanto o menu está aberto */
+.menu-open .menu-toggle {
     background: var(--fg);
     color: var(--bg);
+    border-color: var(--fg);
 }
 
 #themeIcon {
@@ -484,6 +496,9 @@ html.has-cursor .cursor-label {
     justify-content: space-between;
     gap: 2rem;
     padding: calc(var(--header-h) + 2.5rem) var(--pad) 2.5rem;
+    /* o nome anda para os lados ao rolar: corta aqui para não passar da tela */
+    overflow: hidden;
+    overflow: clip;
 }
 
 .hero-meta {
@@ -1024,7 +1039,24 @@ html.has-cursor .cursor-label {
 
 .info-row dd {
     font-weight: 500;
-    word-break: break-word;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* o e-mail nunca quebra: em telas pequenas ele só diminui um pouco */
+.info-row dd a[href^="mailto:"] {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .info-row {
+        grid-template-columns: 84px 1fr;
+        gap: .75rem;
+    }
+
+    .info-row dd a[href^="mailto:"] {
+        font-size: clamp(.8rem, 4.1vw, 1.0625rem);
+    }
 }
 
 .btn-pill {
@@ -1597,6 +1629,7 @@ html.has-cursor .cursor-label {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
     padding: 1.5rem 0;
     border-top: 1px solid var(--line);
@@ -1605,6 +1638,60 @@ html.has-cursor .cursor-label {
 
 .footer-top a {
     color: var(--fg);
+}
+
+/* voltar ao topo */
+.back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.back-top-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-size: .95rem;
+    transition: background-color .3s, color .3s, border-color .3s, transform .4s var(--ease);
+}
+
+.back-top:focus-visible .back-top-icon {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .back-top:hover .back-top-icon {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
+        transform: translateY(-3px);
+    }
+}
+
+/* celular: vira uma linha inteira no topo do rodapé, fácil de tocar */
+@media (max-width: 600px) {
+    .footer-top {
+        align-items: center;
+    }
+
+    .back-top {
+        order: -1;
+        width: 100%;
+        justify-content: space-between;
+        padding-bottom: 1.25rem;
+        margin-bottom: .25rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .back-top-icon {
+        width: 44px;
+        height: 44px;
+    }
 }
 
 .footer-name {
