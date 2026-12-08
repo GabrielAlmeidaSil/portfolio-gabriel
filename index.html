@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Almeida | Desenvolvedor Júnior</title>
-    <meta name="description"
+    <meta name="description" data-i18n-attr="content:meta.description"
         content="Portfólio de Gabriel Almeida, desenvolvedor júnior em Osasco-SP. Trabalho com Angular, TypeScript e PrimeNG e estou estudando Python e FastAPI.">
     <link rel="icon" href="img/favicon/favicon.png" type="image/png">
 
@@ -54,7 +54,7 @@
     <div class="preloader" aria-hidden="true">
         <div class="preloader-top mono">
             <span>Gabriel Almeida</span>
-            <span>Portfólio ©2026</span>
+            <span data-i18n="preloader.portfolio">Portfólio ©2026</span>
         </div>
         <div class="preloader-count"><span class="preloader-num">0</span><span class="preloader-pct">%</span></div>
         <div class="preloader-bar"><span></span></div>
@@ -65,19 +65,23 @@
 
     <!-- CABEÇALHO -->
     <header class="header">
-        <a href="#inicio" class="logo" aria-label="Gabriel Almeida, voltar ao início">GA</a>
+        <a href="#inicio" class="logo" aria-label="Gabriel Almeida, voltar ao início" data-i18n-attr="aria-label:header.logo">GA</a>
 
-        <nav class="nav" id="menuNav" aria-label="Menu principal">
+        <nav class="nav" id="menuNav" aria-label="Menu principal" data-i18n-attr="aria-label:header.nav">
             <ul class="nav-list">
-                <li><a class="nav-link" href="#inicio">Início</a></li>
-                <li><a class="nav-link" href="#projects">Projetos</a></li>
-                <li><a class="nav-link" href="#about">Sobre</a></li>
+                <li><a class="nav-link" href="#inicio" data-i18n="nav.home">Início</a></li>
+                <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projetos</a></li>
+                <li><a class="nav-link" href="#about" data-i18n="nav.about">Sobre</a></li>
                 <li><a class="nav-link" href="#skills">Skills</a></li>
-                <li><a class="nav-link" href="#contact">Contato</a></li>
+                <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contato</a></li>
             </ul>
         </nav>
 
         <div class="header-right">
+            <button type="button" id="toggleLang" class="header-btn lang-btn" aria-label="Switch to English">
+                <span id="langLabel" lang="en">EN</span>
+            </button>
+
             <button type="button" id="toggleTheme" class="header-btn" aria-label="Ativar tema claro">
                 <i id="themeIcon" class="bi bi-sun"></i>
             </button>
@@ -95,9 +99,9 @@
         <!-- INÍCIO -->
         <section class="hero" id="inicio">
             <div class="hero-meta mono">
-                <span class="hero-meta-item" data-hero-fade>Desenvolvedor Júnior</span>
+                <span class="hero-meta-item" data-hero-fade data-i18n="role.junior">Desenvolvedor Júnior</span>
                 <span class="hero-meta-item" data-hero-fade>Osasco — SP</span>
-                <span class="hero-meta-item hero-status" data-hero-fade>Aberto a oportunidades</span>
+                <span class="hero-meta-item hero-status" data-hero-fade data-i18n="hero.status">Aberto a oportunidades</span>
             </div>
 
             <h1 class="hero-title" aria-label="Gabriel Almeida">
@@ -106,7 +110,7 @@
             </h1>
 
             <div class="hero-bottom">
-                <p class="hero-intro" data-hero-fade>
+                <p class="hero-intro" data-hero-fade data-i18n="hero.intro">
                     Trabalho com desenvolvimento de sistemas web, tanto na parte das <em>interfaces</em> quanto nas
                     <em>APIs</em> e integrações.
                 </p>
@@ -121,13 +125,13 @@
                     </div>
 
                     <a href="#projects" class="btn-round">
-                        <span>Ver projetos</span><i class="bi bi-arrow-down"></i>
+                        <span data-i18n="hero.cta">Ver projetos</span><i class="bi bi-arrow-down"></i>
                     </a>
                 </div>
             </div>
 
             <div class="scroll-hint mono" aria-hidden="true">
-                <span>Role para baixo</span>
+                <span data-i18n="hero.scroll">Role para baixo</span>
                 <span class="scroll-hint-line"></span>
             </div>
         </section>
@@ -156,9 +160,9 @@
 
                     <!-- intro -->
                     <div class="projects-intro">
-                        <p class="section-label mono">Projetos</p>
-                        <h2 class="section-title" data-split="words">Trabalhos selecionados</h2>
-                        <p class="projects-intro-text">
+                        <p class="section-label mono" data-i18n="nav.projects">Projetos</p>
+                        <h2 class="section-title" data-split="words" data-i18n="projects.title">Trabalhos selecionados</h2>
+                        <p class="projects-intro-text" data-i18n="projects.intro">
                             Projetos pessoais e freelance onde pratico o que uso no dia a dia.
                         </p>
                     </div>
@@ -166,20 +170,21 @@
                     <!-- Projeto 1 -->
                     <article class="project">
                         <a href="https://github.com/GabrielAlmeidaSil/HospitalFlow" target="_blank" rel="noopener"
-                            class="project-media" data-cursor="Código" aria-label="Código do Hospital Flow no GitHub">
+                            class="project-media" data-cursor="Código" aria-label="Código do Hospital Flow no GitHub"
+                            data-i18n-attr="data-cursor:common.code;aria-label:p1.mediaLabel">
                             <img src="img/projects/project-hospital.PNG" width="1061" height="482" loading="lazy"
-                                alt="Dashboard do projeto Hospital Flow">
+                                alt="Dashboard do projeto Hospital Flow" data-i18n-attr="alt:p1.alt">
                         </a>
                         <div class="project-info">
                             <div class="project-head">
                                 <span class="project-num mono">01</span>
                                 <div class="project-tags mono">
-                                    <span>Projeto pessoal — Nov 2026</span>
-                                    <span class="project-status">Em desenvolvimento</span>
+                                    <span data-i18n="p1.tag">Projeto pessoal — Nov 2026</span>
+                                    <span class="project-status" data-i18n="p1.status">Em desenvolvimento</span>
                                 </div>
                             </div>
                             <h3 class="project-title">Hospital Flow</h3>
-                            <p class="project-text">Sistema web full stack de gestão hospitalar, com controle de
+                            <p class="project-text" data-i18n="p1.text">Sistema web full stack de gestão hospitalar, com controle de
                                 setores, leitos e dashboard, desenvolvido para praticar a integração entre Angular e
                                 uma API REST em Python.</p>
                             <ul class="chips">
@@ -192,7 +197,7 @@
                             </ul>
                             <div class="project-links">
                                 <a href="https://github.com/GabrielAlmeidaSil/HospitalFlow" class="link-line"
-                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                                    target="_blank" rel="noopener"><span data-i18n="common.code">Código</span> <i class="bi bi-github"></i></a>
                             </div>
                         </div>
                     </article>
@@ -201,9 +206,10 @@
                     <article class="project">
                         <a href="https://gabrielalmeidasil.github.io/oficina-do-alemao/" target="_blank"
                             rel="noopener" class="project-media" data-cursor="Ver site"
-                            aria-label="Ver o site da Oficina do Alemão">
+                            aria-label="Ver o site da Oficina do Alemão"
+                            data-i18n-attr="data-cursor:common.viewSite;aria-label:p2.mediaLabel">
                             <img src="img/projects/project-oficina.PNG" width="1462" height="841" loading="lazy"
-                                alt="Página inicial do site da Oficina do Alemão">
+                                alt="Página inicial do site da Oficina do Alemão" data-i18n-attr="alt:p2.alt">
                         </a>
                         <div class="project-info">
                             <div class="project-head">
@@ -213,7 +219,7 @@
                                 </div>
                             </div>
                             <h3 class="project-title">Oficina do Alemão</h3>
-                            <p class="project-text">Site real para uma oficina mecânica de Piranguinho-MG, com foco
+                            <p class="project-text" data-i18n="p2.text">Site real para uma oficina mecânica de Piranguinho-MG, com foco
                                 em divulgação dos serviços, geração de contatos via WhatsApp e presença online.</p>
                             <ul class="chips">
                                 <li><img src="img/skills/html.webp" alt="" width="16" height="16">HTML</li>
@@ -223,9 +229,9 @@
                             </ul>
                             <div class="project-links">
                                 <a href="https://gabrielalmeidasil.github.io/oficina-do-alemao/" class="link-line"
-                                    target="_blank" rel="noopener">Ver site <i class="bi bi-arrow-up-right"></i></a>
+                                    target="_blank" rel="noopener"><span data-i18n="common.viewSite">Ver site</span> <i class="bi bi-arrow-up-right"></i></a>
                                 <a href="https://github.com/GabrielAlmeidaSil/oficina-do-alemao" class="link-line"
-                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                                    target="_blank" rel="noopener"><span data-i18n="common.code">Código</span> <i class="bi bi-github"></i></a>
                             </div>
                         </div>
                     </article>
@@ -234,19 +240,20 @@
                     <article class="project">
                         <a href="https://gabrielalmeidasil.github.io/church-bootstrap/" target="_blank"
                             rel="noopener" class="project-media" data-cursor="Ver site"
-                            aria-label="Ver o site do Projeto Church">
+                            aria-label="Ver o site do Projeto Church"
+                            data-i18n-attr="data-cursor:common.viewSite;aria-label:p3.mediaLabel">
                             <img src="img/projects/project-church.PNG" width="1765" height="941" loading="lazy"
-                                alt="Página inicial do Projeto Church">
+                                alt="Página inicial do Projeto Church" data-i18n-attr="alt:p3.alt">
                         </a>
                         <div class="project-info">
                             <div class="project-head">
                                 <span class="project-num mono">03</span>
                                 <div class="project-tags mono">
-                                    <span>Projeto pessoal — Mai 2025</span>
+                                    <span data-i18n="p3.tag">Projeto pessoal — Mai 2025</span>
                                 </div>
                             </div>
-                            <h3 class="project-title">Projeto Church</h3>
-                            <p class="project-text">Site institucional para uma igreja, com agenda, eventos e
+                            <h3 class="project-title" data-i18n="p3.title">Projeto Church</h3>
+                            <p class="project-text" data-i18n="p3.text">Site institucional para uma igreja, com agenda, eventos e
                                 contato fictícios, feito para praticar a construção de um site completo e
                                 responsivo.</p>
                             <ul class="chips">
@@ -257,9 +264,9 @@
                             </ul>
                             <div class="project-links">
                                 <a href="https://gabrielalmeidasil.github.io/church-bootstrap/" class="link-line"
-                                    target="_blank" rel="noopener">Ver site <i class="bi bi-arrow-up-right"></i></a>
+                                    target="_blank" rel="noopener"><span data-i18n="common.viewSite">Ver site</span> <i class="bi bi-arrow-up-right"></i></a>
                                 <a href="https://github.com/GabrielAlmeidaSil/church-bootstrap" class="link-line"
-                                    target="_blank" rel="noopener">Código <i class="bi bi-github"></i></a>
+                                    target="_blank" rel="noopener"><span data-i18n="common.code">Código</span> <i class="bi bi-github"></i></a>
                             </div>
                         </div>
                     </article>
@@ -273,9 +280,9 @@
         <!-- SOBRE -->
         <section class="about" id="about">
             <div class="wrap">
-                <p class="section-label mono">Sobre mim</p>
+                <p class="section-label mono" data-i18n="about.label">Sobre mim</p>
 
-                <p class="about-statement" data-split="words-scrub">
+                <p class="about-statement" data-split="words-scrub" data-i18n="about.statement">
                     Sou desenvolvedor júnior na Lemar Transportes, criando telas e funcionalidades com Angular,
                     TypeScript e PrimeNG, integradas a APIs em C# e a bancos SQL Server.
                 </p>
@@ -284,13 +291,13 @@
                     <figure class="about-photo">
                         <div class="about-photo-inner">
                             <img src="img/myself/img-about.png" width="1074" height="1464" loading="lazy"
-                                alt="Foto de Gabriel Almeida sorrindo">
+                                alt="Foto de Gabriel Almeida sorrindo" data-i18n-attr="alt:about.photoAlt">
                         </div>
                         <figcaption class="mono">Gabriel Almeida da Silva — 2026</figcaption>
                     </figure>
 
                     <div class="about-content">
-                        <p class="about-text" data-reveal>
+                        <p class="about-text" data-reveal data-i18n="about.text">
                             Sou formado em Análise e Desenvolvimento de Sistemas pela UNIP, com bolsa integral do
                             ProUni. Antes de entrar na área de desenvolvimento, fui aprendiz administrativo e tive
                             contato com a rotina de um ERP e com os processos do dia a dia de uma empresa.
@@ -298,11 +305,11 @@
 
                         <dl class="info-list">
                             <div class="info-row" data-reveal>
-                                <dt class="mono">Nome</dt>
+                                <dt class="mono" data-i18n="about.name">Nome</dt>
                                 <dd>Gabriel Almeida da Silva</dd>
                             </div>
                             <div class="info-row" data-reveal>
-                                <dt class="mono">Cidade</dt>
+                                <dt class="mono" data-i18n="about.city">Cidade</dt>
                                 <dd>Osasco, SP</dd>
                             </div>
                             <div class="info-row" data-reveal>
@@ -311,26 +318,26 @@
                                         class="link-line">gabriel.almesilva@gmail.com</a></dd>
                             </div>
                             <div class="info-row" data-reveal>
-                                <dt class="mono">Inglês</dt>
-                                <dd>Intermediário</dd>
+                                <dt class="mono" data-i18n="about.english">Inglês</dt>
+                                <dd data-i18n="about.intermediate">Intermediário</dd>
                             </div>
                         </dl>
 
                         <a href="https://www.linkedin.com/in/gabriel-almeida-768a59331/" class="btn-pill"
                             target="_blank" rel="noopener" data-reveal>
-                            Conecte-se comigo <i class="bi bi-arrow-up-right"></i>
+                            <span data-i18n="about.connect">Conecte-se comigo</span> <i class="bi bi-arrow-up-right"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Experiência -->
                 <div class="block">
-                    <h3 class="block-title" data-split="words">Experiência</h3>
+                    <h3 class="block-title" data-split="words" data-i18n="exp.title">Experiência</h3>
 
                     <ol class="timeline">
                         <li class="timeline-item" data-reveal>
                             <div class="timeline-side">
-                                <span class="timeline-date mono">Set 2025 — atual</span>
+                                <span class="timeline-date mono" data-i18n="exp.lemarDate">Set 2025 — atual</span>
                             </div>
                             <div class="timeline-main">
                                 <h4 class="timeline-company">Lemar Transportes</h4>
@@ -338,23 +345,23 @@
                                 <ol class="positions">
                                     <li class="position">
                                         <div class="position-head">
-                                            <h5>Desenvolvedor Júnior</h5>
+                                            <h5 data-i18n="role.junior">Desenvolvedor Júnior</h5>
                                             <span class="badge mono"><i class="bi bi-arrow-up"
-                                                    aria-hidden="true"></i>Promoção</span>
+                                                    aria-hidden="true"></i><span data-i18n="exp.promotion">Promoção</span></span>
                                         </div>
-                                        <p class="position-date mono">Jun 2026 — atual</p>
+                                        <p class="position-date mono" data-i18n="exp.juniorDate">Jun 2026 — atual</p>
                                         <ul class="tasks">
-                                            <li>Desenvolvimento de novas telas e funcionalidades para o portal web
+                                            <li data-i18n="exp.task1">Desenvolvimento de novas telas e funcionalidades para o portal web
                                                 interno da empresa, usado no dia a dia das operações.</li>
-                                            <li>Front-end em Angular, TypeScript e PrimeNG, integrado a APIs em C#
+                                            <li data-i18n="exp.task2">Front-end em Angular, TypeScript e PrimeNG, integrado a APIs em C#
                                                 (.NET).</li>
-                                            <li>Consultas em SQL Server para apoiar o desenvolvimento das
+                                            <li data-i18n="exp.task3">Consultas em SQL Server para apoiar o desenvolvimento das
                                                 funcionalidades.</li>
                                         </ul>
                                     </li>
                                     <li class="position">
-                                        <h5>Jovem Aprendiz — Desenvolvimento de Software</h5>
-                                        <p class="position-date mono">Set 2025 — Jun 2026</p>
+                                        <h5 data-i18n="exp.apprentice">Jovem Aprendiz — Desenvolvimento de Software</h5>
+                                        <p class="position-date mono" data-i18n="exp.apprenticeDate">Set 2025 — Jun 2026</p>
                                     </li>
                                 </ol>
                             </div>
@@ -362,17 +369,17 @@
 
                         <li class="timeline-item" data-reveal>
                             <div class="timeline-side">
-                                <span class="timeline-date mono">Mar 2025 — Ago 2025</span>
+                                <span class="timeline-date mono" data-i18n="exp.polenghiDate">Mar 2025 — Ago 2025</span>
                             </div>
                             <div class="timeline-main">
                                 <h4 class="timeline-company">Polenghi</h4>
                                 <ol class="positions">
                                     <li class="position">
-                                        <h5>Jovem Aprendiz Administrativo</h5>
+                                        <h5 data-i18n="exp.adminApprentice">Jovem Aprendiz Administrativo</h5>
                                         <ul class="tasks">
-                                            <li>Lançamento de notas fiscais de devolução e de pallets no ERP TOTVS.
+                                            <li data-i18n="exp.task4">Lançamento de notas fiscais de devolução e de pallets no ERP TOTVS.
                                             </li>
-                                            <li>Controle de informações em planilhas e comunicação por e-mail.</li>
+                                            <li data-i18n="exp.task5">Controle de informações em planilhas e comunicação por e-mail.</li>
                                         </ul>
                                     </li>
                                 </ol>
@@ -383,40 +390,40 @@
 
                 <!-- Formação -->
                 <div class="block">
-                    <h3 class="block-title" data-split="words">Formação</h3>
+                    <h3 class="block-title" data-split="words" data-i18n="edu.title">Formação</h3>
 
                     <div class="formation-grid">
                         <article class="formation-card" data-reveal>
-                            <span class="mono formation-date">Fev 2024 — Dez 2025</span>
-                            <h4>Análise e Desenvolvimento de Sistemas</h4>
+                            <span class="mono formation-date" data-i18n="edu.degreeDate">Fev 2024 — Dez 2025</span>
+                            <h4 data-i18n="edu.degree">Análise e Desenvolvimento de Sistemas</h4>
                             <p><i class="bi bi-bank"></i>UNIP</p>
-                            <p><i class="bi bi-trophy"></i>Bolsa integral (ProUni)</p>
+                            <p><i class="bi bi-trophy"></i><span data-i18n="edu.scholarship">Bolsa integral (ProUni)</span></p>
                         </article>
 
                         <article class="formation-card" data-reveal>
-                            <span class="mono formation-date">Fev 2022 — Mar 2025</span>
-                            <h4>Inglês</h4>
+                            <span class="mono formation-date" data-i18n="edu.englishDate">Fev 2022 — Mar 2025</span>
+                            <h4 data-i18n="about.english">Inglês</h4>
                             <p><i class="bi bi-bank"></i>Santa Rosa</p>
-                            <p><i class="bi bi-globe-americas"></i>Nível intermediário</p>
+                            <p><i class="bi bi-globe-americas"></i><span data-i18n="edu.level">Nível intermediário</span></p>
                         </article>
                     </div>
                 </div>
 
                 <!-- Cursos -->
                 <div class="block">
-                    <h3 class="block-title" data-split="words">Cursos</h3>
+                    <h3 class="block-title" data-split="words" data-i18n="courses.title">Cursos</h3>
 
                     <div class="courses">
                         <details class="course" data-reveal>
                             <summary>
                                 <span class="course-num mono">01</span>
-                                <span class="course-name">Banco de Dados para Data Science</span>
+                                <span class="course-name" data-i18n="c1.name">Banco de Dados para Data Science</span>
                                 <span class="course-org mono">SENAI</span>
                                 <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
                             </summary>
                             <div class="course-body">
-                                <p class="mono course-meta">SENAI | Fev 2026 — Mar 2026 | 40h</p>
-                                <p>Modelagem e criação de bancos de dados relacionais no SQL Server, consultas SQL,
+                                <p class="mono course-meta" data-i18n="c1.meta">SENAI | Fev 2026 — Mar 2026 | 40h</p>
+                                <p data-i18n="c1.text">Modelagem e criação de bancos de dados relacionais no SQL Server, consultas SQL,
                                     rotinas de backup e recuperação, práticas de segurança e criação de visualizações
                                     de dados.</p>
                             </div>
@@ -425,13 +432,13 @@
                         <details class="course" data-reveal>
                             <summary>
                                 <span class="course-num mono">02</span>
-                                <span class="course-name">Designer de Interface Web</span>
+                                <span class="course-name" data-i18n="c2.name">Designer de Interface Web</span>
                                 <span class="course-org mono">SENAI</span>
                                 <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
                             </summary>
                             <div class="course-body">
-                                <p class="mono course-meta">SENAI | Fev 2025 — Mar 2025 | 60h</p>
-                                <p>Criação de interfaces com foco em usabilidade e experiência do usuário: design
+                                <p class="mono course-meta" data-i18n="c2.meta">SENAI | Fev 2025 — Mar 2025 | 60h</p>
+                                <p data-i18n="c2.text">Criação de interfaces com foco em usabilidade e experiência do usuário: design
                                     visual, organização de layout e boas práticas de UI.</p>
                             </div>
                         </details>
@@ -439,13 +446,13 @@
                         <details class="course" data-reveal>
                             <summary>
                                 <span class="course-num mono">03</span>
-                                <span class="course-name">Desenvolvimento Web</span>
+                                <span class="course-name" data-i18n="c3.name">Desenvolvimento Web</span>
                                 <span class="course-org mono">Instituto Muda Brasil</span>
                                 <i class="bi bi-plus-lg course-icon" aria-hidden="true"></i>
                             </summary>
                             <div class="course-body">
-                                <p class="mono course-meta">Instituto Muda Brasil | Jun 2022 — Dez 2022</p>
-                                <p>Programa Bolsa Tech: HTML, CSS, JavaScript e Bootstrap, criação de páginas
+                                <p class="mono course-meta" data-i18n="c3.meta">Instituto Muda Brasil | Jun 2022 — Dez 2022</p>
+                                <p data-i18n="c3.text">Programa Bolsa Tech: HTML, CSS, JavaScript e Bootstrap, criação de páginas
                                     responsivas e versionamento de código com Git.</p>
                             </div>
                         </details>
@@ -459,7 +466,7 @@
         <section class="skills" id="skills">
             <div class="wrap">
                 <p class="section-label mono">Skills</p>
-                <h2 class="section-title" data-split="words">Ferramentas do dia a dia</h2>
+                <h2 class="section-title" data-split="words" data-i18n="skills.title">Ferramentas do dia a dia</h2>
 
                 <div class="stack">
                     <article class="stack-card">
@@ -494,7 +501,7 @@
                         <div class="stack-card-head">
                             <span class="stack-num mono">03 / 04</span>
                         </div>
-                        <h3 class="stack-title"><i class="bi bi-database"></i>Banco de dados</h3>
+                        <h3 class="stack-title"><i class="bi bi-database"></i><span data-i18n="skills.db">Banco de dados</span></h3>
                         <ul class="chips chips-lg">
                             <li><img src="img/skills/sql.webp" alt="" width="22" height="22">SQL Server</li>
                             <li><img src="img/skills/postgres.png" alt="" width="22" height="22">PostgreSQL</li>
@@ -505,7 +512,7 @@
                         <div class="stack-card-head">
                             <span class="stack-num mono">04 / 04</span>
                         </div>
-                        <h3 class="stack-title"><i class="bi bi-tools"></i>Ferramentas</h3>
+                        <h3 class="stack-title"><i class="bi bi-tools"></i><span data-i18n="skills.tools">Ferramentas</span></h3>
                         <ul class="chips chips-lg">
                             <li><img src="img/skills/git.png" alt="" width="22" height="22">Git</li>
                             <li><i class="bi bi-github"></i>GitHub</li>
@@ -519,16 +526,16 @@
         <!-- CONTATO -->
         <section class="contact" id="contact">
             <div class="wrap">
-                <p class="section-label mono">Contato</p>
+                <p class="section-label mono" data-i18n="nav.contact">Contato</p>
 
                 <h2 class="contact-title">
-                    <span class="contact-line" data-fill>Vamos</span>
-                    <span class="contact-line" data-fill>conversar?</span>
+                    <span class="contact-line" data-fill data-i18n="contact.line1">Vamos</span>
+                    <span class="contact-line" data-fill data-i18n="contact.line2">conversar?</span>
                 </h2>
 
                 <div class="contact-grid">
                     <div class="contact-side">
-                        <p class="contact-text" data-reveal>Alguma oportunidade, projeto ou ideia? Me chama — respondo
+                        <p class="contact-text" data-reveal data-i18n="contact.text">Alguma oportunidade, projeto ou ideia? Me chama — respondo
                             rápido.</p>
 
                         <a href="mailto:gabriel.almesilva@gmail.com" class="contact-email" data-reveal>
@@ -550,20 +557,20 @@
                     <form action="https://formspree.io/f/xwpbzyno" method="post" id="contactForm" class="form"
                         data-reveal>
                         <div class="field">
-                            <label for="nome" class="mono">Nome</label>
-                            <input type="text" name="Nome" id="nome" placeholder="Digite seu nome"
+                            <label for="nome" class="mono" data-i18n="about.name">Nome</label>
+                            <input type="text" name="Nome" id="nome" placeholder="Digite seu nome" data-i18n-attr="placeholder:form.namePh"
                                 autocomplete="name" required>
                         </div>
 
                         <div class="field">
-                            <label for="email" class="mono">E-mail</label>
-                            <input type="email" name="Email" id="email" placeholder="seu@email.com"
+                            <label for="email" class="mono" data-i18n="form.email">E-mail</label>
+                            <input type="email" name="Email" id="email" placeholder="seu@email.com" data-i18n-attr="placeholder:form.emailPh"
                                 autocomplete="email" required>
                         </div>
 
                         <div class="field">
-                            <label for="mensagem" class="mono">Mensagem</label>
-                            <textarea name="Mensagem" id="mensagem" rows="4" placeholder="Digite sua mensagem"
+                            <label for="mensagem" class="mono" data-i18n="form.message">Mensagem</label>
+                            <textarea name="Mensagem" id="mensagem" rows="4" placeholder="Digite sua mensagem" data-i18n-attr="placeholder:form.messagePh"
                                 required></textarea>
                         </div>
 
@@ -574,7 +581,7 @@
                         <div class="form-footer">
                             <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
                             <button type="submit" class="btn-round btn-submit">
-                                <span>Enviar</span><i class="bi bi-send"></i>
+                                <span data-i18n="form.send">Enviar</span>
                             </button>
                         </div>
                     </form>
@@ -591,7 +598,7 @@
             <span>© 2026 Gabriel Almeida</span>
             <a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener" class="link-line">GitHub</a>
             <a href="#inicio" class="back-top">
-                <span class="back-top-text">Voltar ao topo</span>
+                <span class="back-top-text" data-i18n="footer.backTop">Voltar ao topo</span>
                 <span class="back-top-icon" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
             </a>
         </div>

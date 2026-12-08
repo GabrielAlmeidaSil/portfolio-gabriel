@@ -20,6 +20,209 @@ const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigge
 const animate = hasGsap && !reduceMotion;
 
 let lenis = null;
+let motionReady = false; // vira true depois que os textos foram divididos para animar
+const splitAnimations = new Map(); // texto dividido -> animação dele (refeita ao trocar o idioma)
+
+
+/* ---------------------------------------------------------
+   Idioma (PT / EN)
+   o português é o texto original do HTML; aqui fica só o inglês.
+   - data-i18n="chave"                -> troca o conteúdo do elemento
+   - data-i18n-attr="atributo:chave"  -> troca atributos (alt, aria-label, placeholder...)
+   --------------------------------------------------------- */
+const I18N_EN = {
+    "meta.description": "Portfolio of Gabriel Almeida, junior developer in Osasco, Brazil. I work with Angular, TypeScript and PrimeNG and I'm studying Python and FastAPI.",
+    "preloader.portfolio": "Portfolio ©2026",
+
+    "header.logo": "Gabriel Almeida, back to top",
+    "header.nav": "Main menu",
+    "nav.home": "Home",
+    "nav.projects": "Projects",
+    "nav.about": "About",
+    "nav.contact": "Contact",
+
+    "role.junior": "Junior Developer",
+    "hero.status": "Open to opportunities",
+    "hero.intro": "I build web systems, working on both the <em>interfaces</em> and the <em>APIs</em> and integrations.",
+    "hero.cta": "See projects",
+    "hero.scroll": "Scroll down",
+
+    "projects.title": "Selected work",
+    "projects.intro": "Personal and freelance projects where I practice what I use every day.",
+    "common.code": "Code",
+    "common.viewSite": "View site",
+
+    "p1.mediaLabel": "Hospital Flow source code on GitHub",
+    "p1.alt": "Hospital Flow project dashboard",
+    "p1.tag": "Personal project — Nov 2026",
+    "p1.status": "In progress",
+    "p1.text": "Full-stack hospital management web system, with departments, beds and a dashboard, built to practice integrating Angular with a REST API in Python.",
+
+    "p2.mediaLabel": "View the Oficina do Alemão website",
+    "p2.alt": "Home page of the Oficina do Alemão website",
+    "p2.text": "A real website for an auto repair shop in Piranguinho-MG, focused on showcasing its services, bringing in contacts via WhatsApp and building an online presence.",
+
+    "p3.mediaLabel": "View the Church Project website",
+    "p3.alt": "Home page of the Church Project",
+    "p3.tag": "Personal project — May 2025",
+    "p3.title": "Church Project",
+    "p3.text": "Institutional website for a church, with a fictional schedule, events and contact details, built to practice creating a complete, responsive website.",
+
+    "about.label": "About me",
+    "about.statement": "I'm a junior developer at Lemar Transportes, building screens and features with Angular, TypeScript and PrimeNG, integrated with C# APIs and SQL Server databases.",
+    "about.photoAlt": "Photo of Gabriel Almeida smiling",
+    "about.text": "I have a degree in Systems Analysis and Development from UNIP, with a full ProUni scholarship. Before moving into development, I was an administrative apprentice, where I worked with an ERP and a company's day-to-day processes.",
+    "about.name": "Name",
+    "about.city": "City",
+    "about.english": "English",
+    "about.intermediate": "Intermediate",
+    "about.connect": "Connect with me",
+
+    "exp.title": "Experience",
+    "exp.lemarDate": "Sep 2025 — present",
+    "exp.promotion": "Promotion",
+    "exp.juniorDate": "Jun 2026 — present",
+    "exp.task1": "Building new screens and features for the company's internal web portal, used in daily operations.",
+    "exp.task2": "Front-end in Angular, TypeScript and PrimeNG, integrated with C# (.NET) APIs.",
+    "exp.task3": "SQL Server queries to support feature development.",
+    "exp.apprentice": "Apprentice — Software Development",
+    "exp.apprenticeDate": "Sep 2025 — Jun 2026",
+    "exp.polenghiDate": "Mar 2025 — Aug 2025",
+    "exp.adminApprentice": "Administrative Apprentice",
+    "exp.task4": "Entering return and pallet invoices in the TOTVS ERP.",
+    "exp.task5": "Managing information in spreadsheets and communicating by email.",
+
+    "edu.title": "Education",
+    "edu.degreeDate": "Feb 2024 — Dec 2025",
+    "edu.degree": "Systems Analysis and Development",
+    "edu.scholarship": "Full scholarship (ProUni)",
+    "edu.englishDate": "Feb 2022 — Mar 2025",
+    "edu.level": "Intermediate level",
+
+    "courses.title": "Courses",
+    "c1.name": "Databases for Data Science",
+    "c1.meta": "SENAI | Feb 2026 — Mar 2026 | 40h",
+    "c1.text": "Designing and building relational databases in SQL Server, SQL queries, backup and recovery routines, security practices and data visualizations.",
+    "c2.name": "Web Interface Design",
+    "c2.meta": "SENAI | Feb 2025 — Mar 2025 | 60h",
+    "c2.text": "Building interfaces focused on usability and user experience: visual design, layout organization and UI best practices.",
+    "c3.name": "Web Development",
+    "c3.meta": "Instituto Muda Brasil | Jun 2022 — Dec 2022",
+    "c3.text": "Bolsa Tech program: HTML, CSS, JavaScript and Bootstrap, building responsive pages and version control with Git.",
+
+    "skills.title": "My everyday tools",
+    "skills.db": "Databases",
+    "skills.tools": "Tools",
+
+    "contact.line1": "Let's",
+    "contact.line2": "talk?",
+    "contact.text": "Have an opportunity, project or idea? Reach out — I reply quickly.",
+    "form.email": "Email",
+    "form.message": "Message",
+    "form.namePh": "Enter your name",
+    "form.emailPh": "your@email.com",
+    "form.messagePh": "Type your message",
+    "form.send": "Send",
+
+    "footer.backTop": "Back to top"
+};
+
+// textos usados só pelo JS
+const UI_TEXT = {
+    pt: {
+        title: "Gabriel Almeida | Desenvolvedor Júnior",
+        langButton: "Switch to English",
+        themeLight: "Ativar tema claro",
+        themeDark: "Ativar tema escuro",
+        menuOpen: "Abrir menu",
+        menuClose: "Fechar menu",
+        formSending: "Enviando...",
+        formSuccess: "Mensagem enviada! Obrigado pelo contato.",
+        formError: "Não foi possível enviar. Tente de novo ou me mande um e-mail."
+    },
+    en: {
+        title: "Gabriel Almeida | Junior Developer",
+        langButton: "Mudar para português",
+        themeLight: "Switch to light theme",
+        themeDark: "Switch to dark theme",
+        menuOpen: "Open menu",
+        menuClose: "Close menu",
+        formSending: "Sending...",
+        formSuccess: "Message sent! Thanks for reaching out.",
+        formError: "Couldn't send your message. Please try again or send me an email."
+    }
+};
+
+const toggleLang = document.getElementById("toggleLang");
+const langLabel = document.getElementById("langLabel");
+const i18nTextEls = document.querySelectorAll("[data-i18n]");
+const i18nAttrEls = document.querySelectorAll("[data-i18n-attr]");
+const originalTexts = new Map();
+const originalAttrs = new Map();
+
+// "alt:p1.alt;aria-label:p1.label" -> [["alt", "p1.alt"], ["aria-label", "p1.label"]]
+function parseI18nAttrs(el) {
+    return el.dataset.i18nAttr.split(";").map(pair => pair.split(":").map(s => s.trim()));
+}
+
+// guarda o português original antes de qualquer mudança
+i18nTextEls.forEach(el => originalTexts.set(el, el.innerHTML));
+i18nAttrEls.forEach(el => {
+    const values = {};
+    parseI18nAttrs(el).forEach(([attr]) => { values[attr] = el.getAttribute(attr); });
+    originalAttrs.set(el, values);
+});
+
+let lang = "pt";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) { }
+
+function uiText(key) {
+    return UI_TEXT[lang][key];
+}
+
+function applyLanguage() {
+    const isEn = lang === "en";
+
+    rootHtml.setAttribute("lang", isEn ? "en" : "pt-br");
+    document.title = uiText("title");
+
+    i18nTextEls.forEach(el => {
+        const text = isEn ? I18N_EN[el.dataset.i18n] : originalTexts.get(el);
+        if (text === undefined) return;
+
+        el.innerHTML = text;
+        if (motionReady && el.dataset.split) resplit(el);
+    });
+
+    i18nAttrEls.forEach(el => {
+        const original = originalAttrs.get(el);
+        parseI18nAttrs(el).forEach(([attr, key]) => {
+            const value = isEn ? I18N_EN[key] : original[attr];
+            if (value !== undefined) el.setAttribute(attr, value);
+        });
+    });
+
+    // o botão mostra o idioma para o qual vai trocar
+    langLabel.textContent = isEn ? "PT" : "EN";
+    langLabel.setAttribute("lang", isEn ? "pt-br" : "en");
+    toggleLang.setAttribute("aria-label", uiText("langButton"));
+
+    updateThemeButton(rootHtml.getAttribute("data-theme"));
+    menuToggle.setAttribute("aria-label", header.classList.contains("menu-open") ? uiText("menuClose") : uiText("menuOpen"));
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    // os textos mudaram de tamanho: recalcula as animações de scroll
+    if (motionReady) ScrollTrigger.refresh();
+}
+
+toggleLang.addEventListener("click", () => {
+    lang = lang === "pt" ? "en" : "pt";
+    try { localStorage.setItem("lang", lang); } catch (e) { }
+    applyLanguage();
+});
+
+if (lang === "en") applyLanguage();
 
 
 /* ---------------------------------------------------------
@@ -28,7 +231,7 @@ let lenis = null;
    --------------------------------------------------------- */
 function updateThemeButton(theme) {
     themeIcon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";
-    toggleTheme.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+    toggleTheme.setAttribute("aria-label", theme === "dark" ? uiText("themeLight") : uiText("themeDark"));
 }
 
 function changeTheme() {
@@ -53,7 +256,7 @@ toggleTheme.addEventListener("click", changeTheme);
 function setMenu(open) {
     header.classList.toggle("menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuToggle.setAttribute("aria-label", open ? uiText("menuClose") : uiText("menuOpen"));
     if (lenis) open ? lenis.stop() : lenis.start();
 }
 
@@ -116,7 +319,7 @@ contactForm.addEventListener("submit", async event => {
     const submitButton = contactForm.querySelector("button[type='submit']");
     submitButton.disabled = true;
     formStatus.className = "form-status";
-    formStatus.textContent = "Enviando...";
+    formStatus.textContent = uiText("formSending");
 
     try {
         const response = await fetch(contactForm.action, {
@@ -128,10 +331,10 @@ contactForm.addEventListener("submit", async event => {
         if (!response.ok) throw new Error(response.statusText);
 
         contactForm.reset();
-        formStatus.textContent = "Mensagem enviada! Obrigado pelo contato.";
+        formStatus.textContent = uiText("formSuccess");
         formStatus.classList.add("success");
     } catch (error) {
-        formStatus.textContent = "Não foi possível enviar. Tente de novo ou me mande um e-mail.";
+        formStatus.textContent = uiText("formError");
         formStatus.classList.add("error");
     } finally {
         submitButton.disabled = false;
@@ -209,29 +412,49 @@ function initSmoothScroll() {
    o texto original fica para leitores de tela
    --------------------------------------------------------- */
 function splitAll() {
-    document.querySelectorAll("[data-split]").forEach(el => {
-        const type = el.dataset.split;
-        const text = el.textContent.trim().replace(/\s+/g, " ");
-        const words = text.split(" ");
+    document.querySelectorAll("[data-split]").forEach(splitElement);
+    motionReady = true;
+}
 
-        // texto acessível (o h1 do hero já tem aria-label)
-        const accessible = el.closest("[aria-label]") ? "" : `<span class="visually-hidden">${text}</span>`;
+function splitElement(el) {
+    const type = el.dataset.split;
+    const text = el.textContent.trim().replace(/\s+/g, " ");
+    const words = text.split(" ");
 
-        let html = "";
-        if (type === "chars") {
-            html = words.map(word =>
-                `<span class="split-word">${[...word].map(c => `<span class="split-char">${c}</span>`).join("")}</span>`
-            ).join(" ");
-        } else if (type === "words") {
-            html = words.map(word =>
-                `<span class="split-mask"><span class="split-word">${word}</span></span>`
-            ).join(" ");
-        } else {
-            html = words.map(word => `<span class="split-word">${word}</span>`).join(" ");
-        }
+    // texto acessível (o h1 do hero já tem aria-label)
+    const accessible = el.closest("[aria-label]") ? "" : `<span class="visually-hidden">${text}</span>`;
 
-        el.innerHTML = `${accessible}<span aria-hidden="true">${html}</span>`;
-    });
+    let html = "";
+    if (type === "chars") {
+        html = words.map(word =>
+            `<span class="split-word">${[...word].map(c => `<span class="split-char">${c}</span>`).join("")}</span>`
+        ).join(" ");
+    } else if (type === "words") {
+        html = words.map(word =>
+            `<span class="split-mask"><span class="split-word">${word}</span></span>`
+        ).join(" ");
+    } else {
+        html = words.map(word => `<span class="split-word">${word}</span>`).join(" ");
+    }
+
+    el.innerHTML = `${accessible}<span aria-hidden="true">${html}</span>`;
+}
+
+/* animações presas às palavras de um texto dividido;
+   ao trocar o idioma, a animação antiga é descartada e criada de novo */
+function animateSplit(el, build) {
+    splitAnimations.set(el, { build, tween: build() });
+}
+
+function resplit(el) {
+    const entry = splitAnimations.get(el);
+    if (entry) {
+        if (entry.tween.scrollTrigger) entry.tween.scrollTrigger.kill();
+        entry.tween.kill();
+    }
+
+    splitElement(el);
+    if (entry) entry.tween = entry.build();
 }
 
 
@@ -436,13 +659,13 @@ function initProjects() {
 /* Títulos sobem palavra por palavra e blocos aparecem ao rolar */
 function initReveals() {
     document.querySelectorAll('[data-split="words"]').forEach(title => {
-        gsap.from(title.querySelectorAll(".split-word"), {
+        animateSplit(title, () => gsap.from(title.querySelectorAll(".split-word"), {
             yPercent: 110,
             duration: 1.1,
             ease: "expo.out",
             stagger: 0.07,
             scrollTrigger: { trigger: title, start: "top 85%" }
-        });
+        }));
     });
 
     const items = gsap.utils.toArray("[data-reveal]");
@@ -467,14 +690,14 @@ function initReveals() {
 function initAbout() {
     const statement = document.querySelector('[data-split="words-scrub"]');
 
-    gsap.fromTo(statement.querySelectorAll(".split-word"),
+    animateSplit(statement, () => gsap.fromTo(statement.querySelectorAll(".split-word"),
         { opacity: 0.14 },
         {
             opacity: 1,
             ease: "none",
             stagger: 0.1,
             scrollTrigger: { trigger: statement, start: "top 80%", end: "bottom 45%", scrub: true }
-        });
+        }));
 
     const photo = document.querySelector(".about-photo-inner");
 
