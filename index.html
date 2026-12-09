@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Almeida | Desenvolvedor Júnior</title>
     <meta name="description" data-i18n-attr="content:meta.description"
-        content="Portfólio de Gabriel Almeida, desenvolvedor júnior em Osasco-SP. Trabalho com Angular, TypeScript e PrimeNG e estou estudando Python e FastAPI.">
+        content="Portfólio de Gabriel Almeida, desenvolvedor júnior em Osasco-SP. Trabalho com Angular, TypeScript e PrimeNG, além de Python e FastAPI.">
     <link rel="icon" href="img/favicon/favicon.png" type="image/png">
 
     <!-- Open Graph (prévia do link no LinkedIn, WhatsApp...) -->
@@ -15,11 +15,14 @@
     <meta property="og:url" content="https://gabrielalmeidasil.github.io/portfolio-gabriel/">
     <meta property="og:title" content="Gabriel Almeida | Desenvolvedor Júnior">
     <meta property="og:description"
-        content="Angular, TypeScript e PrimeNG no dia a dia. Estudando Python e FastAPI. Veja meus projetos e entre em contato.">
+        content="Angular, TypeScript e PrimeNG no dia a dia, além de Python e FastAPI. Veja meus projetos e entre em contato.">
     <meta property="og:image" content="https://gabrielalmeidasil.github.io/portfolio-gabriel/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gabriel Almeida, Desenvolvedor Júnior: Angular, TypeScript e PrimeNG">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://gabrielalmeidasil.github.io/portfolio-gabriel/img/og-image.jpg">
 
     <!-- aplica o tema salvo antes da página carregar e marca que o JS está ativo -->
     <script>
@@ -49,16 +52,6 @@
 </head>
 
 <body>
-
-    <!-- PRELOADER -->
-    <div class="preloader" aria-hidden="true">
-        <div class="preloader-top mono">
-            <span>Gabriel Almeida</span>
-            <span data-i18n="preloader.portfolio">Portfólio ©2026</span>
-        </div>
-        <div class="preloader-count"><span class="preloader-num">0</span><span class="preloader-pct">%</span></div>
-        <div class="preloader-bar"><span></span></div>
-    </div>
 
     <!-- etiqueta que segue o mouse nas imagens dos projetos (só em desktop) -->
     <div class="cursor-label" aria-hidden="true"><span></span></div>
@@ -124,9 +117,16 @@
                             aria-label="GitHub"><i class="bi bi-github"></i></a>
                     </div>
 
-                    <a href="#projects" class="btn-round">
-                        <span data-i18n="hero.cta">Ver projetos</span><i class="bi bi-arrow-down"></i>
-                    </a>
+                    <div class="hero-buttons">
+                        <a href="curriculo/curriculo-gabriel-almeida.pdf" target="_blank" rel="noopener"
+                            class="btn-pill btn-cv">
+                            <span data-i18n="cv.short">Currículo</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="#projects" class="btn-round">
+                            <span data-i18n="hero.cta">Ver projetos</span><i class="bi bi-arrow-down"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -215,7 +215,7 @@
                             <div class="project-head">
                                 <span class="project-num mono">02</span>
                                 <div class="project-tags mono">
-                                    <span>Freelance — Jun 2026</span>
+                                    <span data-i18n="p2.tag">Freelance — Jun 2026</span>
                                 </div>
                             </div>
                             <h3 class="project-title">Oficina do Alemão</h3>
@@ -351,12 +351,13 @@
                                         </div>
                                         <p class="position-date mono" data-i18n="exp.juniorDate">Jun 2026 — atual</p>
                                         <ul class="tasks">
-                                            <li data-i18n="exp.task1">Desenvolvimento de novas telas e funcionalidades para o portal web
-                                                interno da empresa, usado no dia a dia das operações.</li>
-                                            <li data-i18n="exp.task2">Front-end em Angular, TypeScript e PrimeNG, integrado a APIs em C#
-                                                (.NET).</li>
-                                            <li data-i18n="exp.task3">Consultas em SQL Server para apoiar o desenvolvimento das
-                                                funcionalidades.</li>
+                                            <li data-i18n="exp.task1">Lemar IA: assistente de inteligência artificial do sistema interno da empresa,
+                                                integrado ao Google Gemini. Se um modelo falha, troca sozinho para outro e o usuário não fica sem
+                                                resposta; também tem assistentes especialistas e entende anexos e imagens coladas.</li>
+                                            <li data-i18n="exp.task2">Automações agendadas (OpenBot): a Lemar IA executa tarefas sozinha em horários
+                                                definidos, como “todo dia às 09:00”, e envia uma notificação.</li>
+                                            <li data-i18n="exp.task3">Integração ACT (rastreamento): nova API que busca a posição do veículo via robô (RPA), com
+                                                plano B quando a frota não responde.</li>
                                         </ul>
                                     </li>
                                     <li class="position">
@@ -466,10 +467,10 @@
         <section class="skills" id="skills">
             <div class="wrap">
                 <p class="section-label mono">Skills</p>
-                <h2 class="section-title" data-split="words" data-i18n="skills.title">Ferramentas do dia a dia</h2>
+                <h2 class="section-title" data-split="words" data-i18n="skills.title">Tecnologias que uso</h2>
 
                 <div class="stack">
-                    <article class="stack-card">
+                    <article class="stack-card stack-card-featured">
                         <div class="stack-card-head">
                             <span class="stack-num mono">01 / 04</span>
                         </div>
@@ -486,7 +487,7 @@
                         </ul>
                     </article>
 
-                    <article class="stack-card stack-card-learning">
+                    <article class="stack-card">
                         <div class="stack-card-head">
                             <span class="stack-num mono">02 / 04</span>
                         </div>
@@ -550,6 +551,9 @@
                                         class="bi bi-linkedin"></i></a></li>
                             <li><a href="https://github.com/GabrielAlmeidaSil" target="_blank" rel="noopener"
                                     class="link-row"><span>GitHub</span><i class="bi bi-github"></i></a></li>
+                            <li><a href="curriculo/curriculo-gabriel-almeida.pdf" target="_blank" rel="noopener"
+                                    class="link-row"><span data-i18n="cv.long">Currículo (PDF)</span><i
+                                        class="bi bi-file-earmark-text" aria-hidden="true"></i></a></li>
                         </ul>
                     </div>
 

@@ -12,7 +12,6 @@ const menuLinks = document.querySelectorAll("#menuNav .nav-link");
 const sections = document.querySelectorAll("main section[id]");
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
-const preloader = document.querySelector(".preloader");
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -31,8 +30,7 @@ const splitAnimations = new Map(); // texto dividido -> animação dele (refeita
    - data-i18n-attr="atributo:chave"  -> troca atributos (alt, aria-label, placeholder...)
    --------------------------------------------------------- */
 const I18N_EN = {
-    "meta.description": "Portfolio of Gabriel Almeida, junior developer in Osasco, Brazil. I work with Angular, TypeScript and PrimeNG and I'm studying Python and FastAPI.",
-    "preloader.portfolio": "Portfolio ©2026",
+    "meta.description": "Portfolio of Gabriel Almeida, junior developer in Osasco, Brazil. I work with Angular, TypeScript and PrimeNG, as well as Python and FastAPI.",
 
     "header.logo": "Gabriel Almeida, back to top",
     "header.nav": "Main menu",
@@ -45,6 +43,8 @@ const I18N_EN = {
     "hero.status": "Open to opportunities",
     "hero.intro": "I build web systems, working on both the <em>interfaces</em> and the <em>APIs</em> and integrations.",
     "hero.cta": "See projects",
+    "cv.short": "Resume",
+    "cv.long": "Resume (PDF)",
     "hero.scroll": "Scroll down",
 
     "projects.title": "Selected work",
@@ -60,6 +60,7 @@ const I18N_EN = {
 
     "p2.mediaLabel": "View the Oficina do Alemão website",
     "p2.alt": "Home page of the Oficina do Alemão website",
+    "p2.tag": "Freelance — Jun 2026",
     "p2.text": "A real website for an auto repair shop in Piranguinho-MG, focused on showcasing its services, bringing in contacts via WhatsApp and building an online presence.",
 
     "p3.mediaLabel": "View the Church Project website",
@@ -82,9 +83,9 @@ const I18N_EN = {
     "exp.lemarDate": "Sep 2025 — present",
     "exp.promotion": "Promotion",
     "exp.juniorDate": "Jun 2026 — present",
-    "exp.task1": "Building new screens and features for the company's internal web portal, used in daily operations.",
-    "exp.task2": "Front-end in Angular, TypeScript and PrimeNG, integrated with C# (.NET) APIs.",
-    "exp.task3": "SQL Server queries to support feature development.",
+    "exp.task1": "Lemar IA: the AI assistant of the company's internal system, integrated with Google Gemini. If a model fails, it switches to another on its own so users always get an answer; it also has specialist assistants and understands attachments and pasted images.",
+    "exp.task2": "Scheduled automations (OpenBot): Lemar IA runs tasks on its own at set times, such as “every day at 09:00”, and sends a notification.",
+    "exp.task3": "ACT integration (tracking): new API that fetches vehicle positions through an RPA bot, with a fallback when the fleet doesn't respond.",
     "exp.apprentice": "Apprentice — Software Development",
     "exp.apprenticeDate": "Sep 2025 — Jun 2026",
     "exp.polenghiDate": "Mar 2025 — Aug 2025",
@@ -110,7 +111,7 @@ const I18N_EN = {
     "c3.meta": "Instituto Muda Brasil | Jun 2022 — Dec 2022",
     "c3.text": "Bolsa Tech program: HTML, CSS, JavaScript and Bootstrap, building responsive pages and version control with Git.",
 
-    "skills.title": "My everyday tools",
+    "skills.title": "Technologies I use",
     "skills.db": "Databases",
     "skills.tools": "Tools",
 
@@ -346,11 +347,7 @@ contactForm.addEventListener("submit", async event => {
    Sem GSAP (CDN fora do ar) ou com movimento reduzido:
    mostra tudo sem animação
    --------------------------------------------------------- */
-if (!animate) {
-    if (preloader) preloader.remove();
-} else {
-    initMotion();
-}
+if (animate) initMotion();
 
 
 /* =========================================================
@@ -373,9 +370,10 @@ function initMotion() {
     initContact();
     initFooter();
 
-    // espera as fontes carregarem para medir tudo certo
+    // espera as fontes carregarem para medir tudo certo (no máximo 0,8s)
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(() => {
+    const maxWait = new Promise(resolve => setTimeout(resolve, 800));
+    Promise.race([fontsReady, maxWait]).then(() => {
         ScrollTrigger.refresh();
         intro.play();
     });
@@ -459,47 +457,27 @@ function resplit(el) {
 
 
 /* ---------------------------------------------------------
-   Preloader + entrada do hero
+   Entrada do hero: letras do nome sobem e os textos aparecem
    --------------------------------------------------------- */
 function buildIntro() {
-    const chars = document.querySelectorAll(".hero-title .split-char");
+    const title = document.querySelector(".hero-title");
+    const chars = title.querySelectorAll(".split-char");
     const fades = document.querySelectorAll("[data-hero-fade]");
-    const num = preloader.querySelector(".preloader-num");
-    const bar = preloader.querySelector(".preloader-bar span");
-    const counter = { value: 0 };
 
     // começa no topo (a não ser que o link tenha #secao)
     if (!location.hash) {
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         window.scrollTo(0, 0);
     }
-    if (lenis) lenis.stop();
 
+    // o CSS deixa o título escondido; aqui ele volta a aparecer, mas com as letras para baixo
     gsap.set(chars, { yPercent: 115 });
+    gsap.set(title, { visibility: "visible" });
     gsap.set(fades, { autoAlpha: 0, y: 24 });
 
-    const tl = gsap.timeline({
-        paused: true,
-        onComplete: () => {
-            preloader.remove();
-            if (lenis) lenis.start();
-        }
-    });
-
-    tl.to(counter, {
-        value: 100,
-        duration: 1.6,
-        ease: "power2.inOut",
-        onUpdate: () => {
-            num.textContent = Math.round(counter.value);
-            bar.style.transform = `scaleX(${counter.value / 100})`;
-        }
-    })
-        .to(preloader, { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "+=0.15")
-        .to(chars, { yPercent: 0, duration: 1.3, ease: "expo.out", stagger: 0.035 }, "-=0.45")
+    return gsap.timeline({ paused: true, delay: 0.1 })
+        .to(chars, { yPercent: 0, duration: 1.3, ease: "expo.out", stagger: 0.035 })
         .to(fades, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08 }, "-=1");
-
-    return tl;
 }
 
 

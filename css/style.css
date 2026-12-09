@@ -193,62 +193,20 @@ button {
 
 
 /* =========================================================
-   PRELOADER
+   ENTRADA DO HERO
+   o nome e os textos do topo ficam escondidos até o JS animar;
+   se o JS (GSAP) falhar, aparecem sozinhos depois de 3s
    ========================================================= */
-.preloader {
-    display: none;
+html.js:not(.reduced-motion) .hero-title,
+html.js:not(.reduced-motion) [data-hero-fade] {
+    visibility: hidden;
+    animation: hero-fallback 0s 3s forwards;
 }
 
-html.js:not(.reduced-motion) .preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: var(--pad);
-    background: var(--fg);
-    color: var(--bg);
-    /* se o JS falhar, some sozinho */
-    animation: preloader-fallback 0s 6s forwards;
-}
-
-@keyframes preloader-fallback {
+@keyframes hero-fallback {
     to {
-        visibility: hidden;
+        visibility: visible;
     }
-}
-
-.preloader-top {
-    display: flex;
-    justify-content: space-between;
-}
-
-.preloader-count {
-    font-size: clamp(5rem, 22vw, 20rem);
-    font-weight: 700;
-    line-height: .8;
-    letter-spacing: -.05em;
-    font-variant-numeric: tabular-nums;
-}
-
-.preloader-pct {
-    font-size: .3em;
-    vertical-align: top;
-    margin-left: .1em;
-}
-
-.preloader-bar {
-    height: 2px;
-    background: color-mix(in srgb, var(--bg) 20%, transparent);
-}
-
-.preloader-bar span {
-    display: block;
-    height: 100%;
-    background: var(--bg);
-    transform: scaleX(0);
-    transform-origin: left;
 }
 
 
@@ -580,6 +538,21 @@ html.has-cursor .cursor-label {
     gap: .6rem;
 }
 
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.btn-cv i {
+    transition: transform .4s var(--ease);
+}
+
+.btn-cv:hover i {
+    transform: translate(3px, -3px);
+}
+
 .social a {
     width: 52px;
     height: 52px;
@@ -675,11 +648,14 @@ html.has-cursor .cursor-label {
     }
 
     .hero-actions,
-    .btn-round {
+    .hero-buttons,
+    .btn-round,
+    .btn-cv {
         width: 100%;
     }
 
-    .btn-round {
+    .btn-round,
+    .btn-cv {
         justify-content: center;
     }
 }
@@ -1401,18 +1377,19 @@ html.has-cursor .cursor-label {
     color: color-mix(in srgb, var(--bg) 65%, transparent);
 }
 
-.stack-card-learning {
+/* cartão em destaque (frontend) */
+.stack-card-featured {
     background: var(--accent);
     color: var(--on-accent);
     border-color: var(--accent);
 }
 
-.stack-card-learning .chips li {
+.stack-card-featured .chips li {
     border-color: rgba(255, 255, 255, .35);
     background: rgba(255, 255, 255, .12);
 }
 
-.stack-card-learning .stack-num {
+.stack-card-featured .stack-num {
     color: rgba(255, 255, 255, .85);
 }
 
