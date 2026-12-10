@@ -647,6 +647,12 @@ html.has-cursor .cursor-label {
         display: none;
     }
 
+    /* um embaixo do outro, em qualquer idioma */
+    .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .hero-actions,
     .hero-buttons,
     .btn-round,
@@ -1456,10 +1462,25 @@ html.has-cursor .cursor-label {
     -webkit-background-clip: text;
     background-clip: text;
     width: fit-content;
+    /* as letras passam um pouco da caixa (letter-spacing negativo):
+       o espaço extra deixa a ponta da última letra ser pintada também */
+    padding-right: .08em;
 }
 
 .contact-line:nth-child(2) {
     margin-left: auto;
+    margin-right: -.08em;
+}
+
+/* cortina usada ao pular de seção sem atravessar os projetos (ver jumpTo no JS) */
+.page-fade {
+    position: fixed;
+    inset: 0;
+    z-index: 850;
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .contact-grid {

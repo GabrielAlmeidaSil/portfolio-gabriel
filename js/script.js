@@ -19,6 +19,7 @@ const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigge
 const animate = hasGsap && !reduceMotion;
 
 let lenis = null;
+let projectsScroll = null; // ScrollTrigger dos projetos fixados na horizontal (só no desktop)
 let motionReady = false; // vira true depois que os textos foram divididos para animar
 const splitAnimations = new Map(); // texto dividido -> animação dele (refeita ao trocar o idioma)
 
@@ -41,10 +42,11 @@ const I18N_EN = {
 
     "role.junior": "Junior Developer",
     "hero.status": "Open to opportunities",
-    "hero.intro": "I build web systems, working on both the <em>interfaces</em> and the <em>APIs</em> and integrations.",
+    "hero.intro": "I build web applications, from crafting <em>interfaces</em> to implementing <em>APIs</em> and integrations between systems.",
     "hero.cta": "See projects",
     "cv.short": "Resume",
     "cv.long": "Resume (PDF)",
+    "cv.href": "curriculo/resume-gabriel-almeida.pdf",
     "hero.scroll": "Scroll down",
 
     "projects.title": "Selected work",
@@ -83,8 +85,8 @@ const I18N_EN = {
     "exp.lemarDate": "Sep 2025 — present",
     "exp.promotion": "Promotion",
     "exp.juniorDate": "Jun 2026 — present",
-    "exp.task1": "Lemar IA: the AI assistant of the company's internal system, integrated with Google Gemini. If a model fails, it switches to another on its own so users always get an answer; it also has specialist assistants and understands attachments and pasted images.",
-    "exp.task2": "Scheduled automations (OpenBot): Lemar IA runs tasks on its own at set times, such as “every day at 09:00”, and sends a notification.",
+    "exp.task1": "Built the AI assistant for the company's customer service platform (WhatsApp, Messenger and Instagram), integrated with Google Gemini: if a model fails, it switches to another on its own so users always get an answer. Each user can also create their own AI specialists, set up through a 3-question walkthrough.",
+    "exp.task2": "Created this assistant's scheduled automations, which run tasks on their own at the times the user sets (every few minutes or hours, or daily at a set time, like a report every morning) and send a notification.",
     "exp.task3": "ACT integration (tracking): new API that fetches vehicle positions through an RPA bot, with a fallback when the fleet doesn't respond.",
     "exp.apprentice": "Apprentice — Software Development",
     "exp.apprenticeDate": "Sep 2025 — Jun 2026",
@@ -398,10 +400,42 @@ function initSmoothScroll() {
             if (!target) return;
 
             event.preventDefault();
-            lenis.scrollTo(target, { duration: 1.6 });
+            // links que voltam ao início ("GA", "Início" do menu e "Voltar ao topo") pulam com fade
+            // para não atravessar os projetos; os outros links continuam com o scroll suave
+            const useJump = id === "#inicio" && crossesProjects(target);
+            useJump ? jumpTo(target) : lenis.scrollTo(target, { duration: 1.6 });
             history.replaceState(null, "", id);
         });
     });
+}
+
+/* o caminho até o destino passa pelos projetos fixados na horizontal?
+   (rolar por ali faz os projetos andarem para o lado no meio do caminho) */
+function crossesProjects(target) {
+    if (!projectsScroll) return false;
+
+    const from = window.scrollY;
+    const to = target.getBoundingClientRect().top + from;
+    return Math.min(from, to) < projectsScroll.end && Math.max(from, to) > projectsScroll.start;
+}
+
+/* troca de seção com um fade rápido, sem atravessar a página rolando */
+function jumpTo(target) {
+    let fade = document.querySelector(".page-fade");
+    if (!fade) {
+        fade = document.createElement("div");
+        fade.className = "page-fade";
+        fade.setAttribute("aria-hidden", "true");
+        document.body.appendChild(fade);
+    }
+
+    gsap.timeline()
+        .to(fade, { autoAlpha: 1, duration: 0.3, ease: "power2.in" })
+        .add(() => {
+            lenis.scrollTo(target, { immediate: true, force: true });
+            ScrollTrigger.update();
+        })
+        .to(fade, { autoAlpha: 0, duration: 0.5, ease: "power2.out" }, "+=0.1");
 }
 
 
@@ -606,7 +640,12 @@ function initProjects() {
             });
         });
 
-        return () => section.classList.remove("is-horizontal");
+        projectsScroll = horizontal.scrollTrigger;
+
+        return () => {
+            projectsScroll = null;
+            section.classList.remove("is-horizontal");
+        };
     });
 
     // celular: projetos em coluna, revelados ao rolar
